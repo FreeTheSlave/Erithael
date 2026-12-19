@@ -6,13 +6,13 @@
 
 const territoryData = {
   "kingdom-northeast": {
-    "name": "Paravel Region",
+    "name": "The Crestara Kingdom",
     "type": "Kingdom",
-    "status": "Working geographic name",
-    "description": "Paravel and Athmyr lie inside the mountain enclosure. The frontier follows the southern foothills, Silver Run, the woodland and Ridgebrook.",
-    "capital": "Not yet established",
+    "status": "The Kingdom of the Heavens",
+    "description": "A realm of towering mountains and verdant valleys, with a celestial heritage.",
+    "capital": "Paravel",
     "ruler": "Not yet established",
-    "notes": "Official kingdom name and public lore await confirmation."
+    "notes": "The Kingdom of the Heavens"
   },
   "kingdom-west-central": {
     "name": "Atrical Region",
@@ -42,13 +42,13 @@ const territoryData = {
     "notes": "The Kingdom of Light."
   },
   "kingdom-southwest": {
-    "name": "Aurilon Region",
+    "name": "The Eldrithar Kingdom",
     "type": "Kingdom",
-    "status": "Working geographic name",
-    "description": "Aurilon and the surrounding settlements of Twinbridge, Kul Morut and Goldshore lie between the western river, mountain wall, snowy highlands and southern coastline.",
-    "capital": "Not yet established",
+    "status": "Crown of the Mystic Vale",
+    "description": "A realm celebrated for ancient nobility, radiance, prosperity and harmony.",
+    "capital": "Aurilon",
     "ruler": "Not yet established",
-    "notes": "Official kingdom name and public lore await confirmation."
+    "notes": "Crown of the Mystic Vale"
   },
   "free-city-northwest": {
     "name": "Velonar",
@@ -102,7 +102,7 @@ const landmarks = [
     "name": "Paravel",
     "x": 625.33,
     "y": 393.88,
-    "type": "City"
+    "type": "Capital City"
   },
   {
     "name": "Athmyr",
@@ -150,7 +150,7 @@ const landmarks = [
     "name": "Luminar",
     "x": 646.38,
     "y": 697.5,
-    "type": "City"
+    "type": "Capital City"
   },
   {
     "name": "Wulden",
@@ -186,7 +186,7 @@ const landmarks = [
     "name": "Aurilon",
     "x": 401.36,
     "y": 857.89,
-    "type": "City"
+    "type": "Capital City"
   },
   {
     "name": "Goldshore",
@@ -331,7 +331,7 @@ function renderLandmarks() {
     group.setAttribute("aria-label", place.name);
     group.setAttribute("role", "button");
     group.addEventListener("click", () => {
-      detailContent.innerHTML = `<p class="panel-kicker">${place.type || "LANDMARK"}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of the central kingdom." : "Entry awaiting public-facing description."}</p>`;
+      detailContent.innerHTML = `<p class="panel-kicker">${place.type || "LANDMARK"}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Entry awaiting public-facing description."}</p>`;
     });
     layer.appendChild(group);
   });
@@ -351,7 +351,7 @@ settlements.forEach(name => {
       offsetX = viewport.clientWidth / 2 - place.x / 938 * mapWorld.offsetWidth * scale;
       offsetY = viewport.clientHeight / 2 - place.y / 931 * mapWorld.offsetHeight * scale;
       renderTransform();
-      detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of the central kingdom." : "Settlement record awaiting further lore."}</p>`;
+      detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Settlement record awaiting further lore."}</p>`;
       return;
     }
     detailContent.innerHTML = `<p class="panel-kicker">SETTLEMENT REGISTER</p><h2>${name}</h2><p>This settlement is in the world register. Its map position and political affiliation have not yet been assigned in this draft.</p>`;
