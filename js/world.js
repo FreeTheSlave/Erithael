@@ -217,6 +217,7 @@ const detailContent = document.getElementById("detailContent");
 const zoomReadout = document.getElementById("zoomReadout");
 const mapHint = document.getElementById("mapHint");
 
+let mapMode = "political";
 let scale = 1;
 let offsetX = 0;
 let offsetY = 0;
@@ -231,9 +232,11 @@ function renderTransform() {
   const regional = scale >= 1.7;
   mapWorld.classList.toggle("regional", regional);
   zoomReadout.textContent = `${regional ? "Regional view" : "World view"} · ${Math.round(scale * 100)}%`;
-  mapHint.textContent = regional
-    ? "Political territories are hidden at this scale. Select a confirmed landmark to inspect it."
-    : "Select a highlighted territory. Zoom in to reveal the landmark layer.";
+  mapHint.textContent = mapMode === "geography"
+    ? "Select a geographic marker or register entry. Scroll to zoom; drag to pan."
+    : regional
+    ? "Political territories are hidden at this scale. Select a settlement to inspect it."
+    : "Select a highlighted territory. Zoom in to reveal settlements.";
 }
 
 function zoomAt(nextScale, clientX, clientY) {
@@ -271,7 +274,7 @@ viewport.addEventListener("wheel", event => {
 }, { passive: false });
 
 viewport.addEventListener("pointerdown", event => {
-  if (event.target.closest(".territory, .landmark-pin")) return;
+  if (event.target.closest(".territory, .landmark-pin, .geography-pin")) return;
   dragging = true;
   viewport.classList.add("dragging");
   startX = event.clientX;
@@ -384,3 +387,614 @@ settlements.forEach(name => {
 });
 
 renderTransform();
+
+/* Geographic atlas — map positions are in the original 938 × 931 viewBox.
+   Entries with no coordinates are deliberately retained as register-only records.
+   Region and river markers identify a representative place, not full boundaries. */
+const geographyData = [
+  {
+    "name": "The Anvil of the Stars",
+    "type": "Landform",
+    "x": 441.9,
+    "y": 562.74,
+    "description": "A towering, flat-topped mountain renowned as a site of mystical power. The ruins of an ancient temple crown its plateau.",
+    "location": "Near Everlight, within the Silent Wood."
+  },
+  {
+    "name": "Lake Mystrum",
+    "type": "Lake",
+    "x": 375.62,
+    "y": 596.05,
+    "description": "A deep, mysterious lake nestled against the Skybreak Wall. At night, luminous moss and fireflies lend the shore an otherworldly appearance.",
+    "location": "Southwest of Atrical, on the edge of the Silent Wood."
+  },
+  {
+    "name": "Moongleam River",
+    "type": "River",
+    "x": 406.88,
+    "y": 557.98,
+    "description": "A river famed for its unusually bright reflection of moonlight. It flows from the Skybreak Wall through the Silent Wood, around the Anvil of the Stars and past Everlight.",
+    "location": "Between Atrical and Everlight."
+  },
+  {
+    "name": "Deadwater",
+    "type": "River",
+    "x": 406.88,
+    "y": 569.57,
+    "description": "An exceptionally slow-moving river, almost still in places. Fish and most other freshwater life are absent from its waters.",
+    "location": "South of Atrical; joins the Moongleam River."
+  },
+  {
+    "name": "Silent Wood",
+    "type": "Forest",
+    "x": 415.64,
+    "y": 537.5,
+    "description": "A woodland at the foot of the Skybreak Wall, traversed by the Moongleam and Deadwater rivers.",
+    "location": "East of Atrical and around Lake Mystrum."
+  },
+  {
+    "name": "Skybreak Wall",
+    "type": "Mountain range",
+    "x": 372.91,
+    "y": 523.02,
+    "description": "A dramatic mountain range from which the Moongleam River and Deadwater descend.",
+    "location": "West of Atrical and Lake Mystrum.",
+    "approximate": true
+  },
+  {
+    "name": "Kannon Foothills",
+    "type": "Hill range",
+    "x": 485.05,
+    "y": 507.08,
+    "description": "A broad expanse of foothills north of Misting Lake.",
+    "location": "Between the Silent Wood and the eastern forests."
+  },
+  {
+    "name": "Azren's Lake",
+    "type": "Lake",
+    "x": 539.04,
+    "y": 508.95,
+    "description": "A large lake framed by the Kannon Foothills.",
+    "location": "North of Garn’s Hill."
+  },
+  {
+    "name": "Swalden Lake",
+    "type": "Lake",
+    "x": 426.89,
+    "y": 483.91,
+    "description": "A lake below the mountains at the edge of Murkmere Swamp.",
+    "location": "North of the Silent Wood."
+  },
+  {
+    "name": "Gilded Plain",
+    "type": "Plain",
+    "x": 474.63,
+    "y": 632.67,
+    "description": "Open grassland south of Everlight and Garn’s Hill, extending toward Luminar.",
+    "location": "Central and southeastern Erithael."
+  },
+  {
+    "name": "Misting Lake",
+    "type": "Lake",
+    "x": 663.9,
+    "y": 613.01,
+    "description": "A U-shaped lake whose waters produce a dense, cool mist after sunset. A peninsula reaches into the lake from the north.",
+    "location": "Beside Greylake, south of the Kannon Foothills."
+  },
+  {
+    "name": "Winedark Lake",
+    "type": "Lake",
+    "x": 618.04,
+    "y": 612.6,
+    "description": "A small lake west of Greylake, fed by the Red Rapids.",
+    "location": "West of Misting Lake."
+  },
+  {
+    "name": "Asri'dan Forest",
+    "type": "Forest",
+    "x": 726.01,
+    "y": 530.26,
+    "description": "A vast eastern woodland crossed by rivers that feed several lakes.",
+    "location": "East of the Kannon Foothills, surrounding Caranath."
+  },
+  {
+    "name": "Lake of Silver Souls",
+    "type": "Lake",
+    "x": 768.95,
+    "y": 574.94,
+    "description": "A prominent lake in the eastern woodland.",
+    "location": "At Caranath, within Asri’dan Forest."
+  },
+  {
+    "name": "Othrin River",
+    "type": "River",
+    "x": 698.29,
+    "y": 634.32,
+    "description": "A major river flowing through the eastern woodlands and southern plains.",
+    "location": "South of the Lake of Silver Souls."
+  },
+  {
+    "name": "Mithril River",
+    "type": "River",
+    "x": 723.93,
+    "y": 586.12,
+    "description": "A river flowing from the Lake of Silver Souls toward the Othrin River.",
+    "location": "In Asri’dan Forest."
+  },
+  {
+    "name": "The Tribute",
+    "type": "River",
+    "x": 584.06,
+    "y": 549.7,
+    "description": "A winding river descending through the Kannon Foothills.",
+    "location": "North of Garn’s Hill."
+  },
+  {
+    "name": "Trenchdepth Lake",
+    "type": "Lake",
+    "x": 786.25,
+    "y": 654.18,
+    "description": "An elongated lake in southeastern Asri’dan Forest.",
+    "location": "Northwest of Deephaven."
+  },
+  {
+    "name": "Sungleam Lake",
+    "type": "Lake",
+    "x": 628.67,
+    "y": 405.71,
+    "description": "A lake directly south of Paravel.",
+    "location": "Crestara Kingdom."
+  },
+  {
+    "name": "Stonespire Lake & the Spire of the Star",
+    "type": "Landform",
+    "x": 621.79,
+    "y": 455.98,
+    "description": "A tall natural rock spire in Stonespire Lake, containing a series of natural caverns.",
+    "location": "Stonespire Lake, southwest of Athmyr.",
+    "approximate": true
+  },
+  {
+    "name": "Dragon's Ichor",
+    "type": "River",
+    "x": 526.74,
+    "y": 448.95,
+    "description": "A river winding along the eastern side of Murkmere Swamp.",
+    "location": "East of Velonar, draining into Azren’s Lake."
+  },
+  {
+    "name": "Murkmere Swamp",
+    "type": "Wetland",
+    "x": 457.74,
+    "y": 456.19,
+    "description": "An expansive wetland south of the Velonar mountain pass.",
+    "location": "Between Velonar, Kannon Foothills and the Silent Wood."
+  },
+  {
+    "name": "Aelun's Lake",
+    "type": "Lake",
+    "x": 331.01,
+    "y": 450.6,
+    "description": "A lake on the western side of the mountain pass.",
+    "location": "Southwest of Velonar."
+  },
+  {
+    "name": "Blasphemous Basin",
+    "type": "Lake",
+    "x": 256.18,
+    "y": 412.95,
+    "description": "A basin within the western desert.",
+    "location": "Northwest of Velonar."
+  },
+  {
+    "name": "Valley of Time",
+    "type": "Valley",
+    "x": 480.67,
+    "y": 231.51,
+    "description": "A long valley enclosed by mountain ridges.",
+    "location": "Northern Erithael."
+  },
+  {
+    "name": "Tripwater Marsh",
+    "type": "Wetland",
+    "x": 433.77,
+    "y": 262.96,
+    "description": "A marsh at the foot of the mountains.",
+    "location": "Southwest of the Valley of Time."
+  },
+  {
+    "name": "Palepetal Lake",
+    "type": "Lake",
+    "x": 535.7,
+    "y": 691.63,
+    "description": "A shallow lake whose surface is covered with white flower petals in spring. Its deepest point is about five feet.",
+    "location": "North of the Damp Wood, beside Whitegrove on the current map."
+  },
+  {
+    "name": "Damp Wood",
+    "type": "Forest",
+    "x": 522.78,
+    "y": 728.87,
+    "description": "A woodland south of Palepetal Lake.",
+    "location": "Southwest of Whitegrove."
+  },
+  {
+    "name": "Red-Eye Lake",
+    "type": "Lake",
+    "x": 621.16,
+    "y": 765.28,
+    "description": "A lake adjacent to the wetlands around Derithel.",
+    "location": "Southeastern Erithael."
+  },
+  {
+    "name": "Fengaze Bog",
+    "type": "Wetland",
+    "x": 627.83,
+    "y": 793.63,
+    "description": "A bog stretching south of Derithel.",
+    "location": "Between Red-Eye Lake and the southern mountains."
+  },
+  {
+    "name": "Cragspire Hills",
+    "type": "Hill range",
+    "x": 431.27,
+    "y": 797.35,
+    "description": "A hill range on the eastern side of Kul Morut.",
+    "location": "North of Aurilon."
+  },
+  {
+    "name": "Marblemere",
+    "type": "Lake",
+    "x": 389.79,
+    "y": 753.28,
+    "description": "A lake at the foot of the mountains.",
+    "location": "North of Kul Morut."
+  },
+  {
+    "name": "Emerald Shroud",
+    "type": "Forest",
+    "x": 433.15,
+    "y": 854.66,
+    "description": "A forest surrounding the lakes of Aurilon.",
+    "location": "In the Eldrithar Kingdom."
+  },
+  {
+    "name": "Aurel's Crown",
+    "type": "Lake",
+    "x": 394.59,
+    "y": 844.31,
+    "description": "The northern lake of Aurilon.",
+    "location": "North of the city."
+  },
+  {
+    "name": "Aurel's Veil",
+    "type": "Lake",
+    "x": 401.26,
+    "y": 868.31,
+    "description": "The southern lake of Aurilon.",
+    "location": "South of the city."
+  },
+  {
+    "name": "Aurel's Thread",
+    "type": "River",
+    "x": 399.38,
+    "y": 818.25,
+    "description": "A river running from the vicinity of Kul Morut into Aurel’s Crown.",
+    "location": "North of Aurilon."
+  },
+  {
+    "name": "Sungleam Steppe",
+    "type": "Plain",
+    "x": 465.66,
+    "y": 834.8,
+    "description": "An open expanse east of Aurilon and south of the Cragspire Hills.",
+    "location": "Southern Erithael."
+  },
+  {
+    "name": "Sparsewood Thicket",
+    "type": "Forest",
+    "x": 356.86,
+    "y": 802.94,
+    "description": "A lightly wooded area east of Twinbridge.",
+    "location": "West of Kul Morut."
+  },
+  {
+    "name": "Dalian Range",
+    "type": "Hill range",
+    "x": 749.36,
+    "y": 680.46,
+    "description": "A broad range of green hills surrounding the mountains of Thurnmyr’s Spine.",
+    "location": "East of Wulden."
+  },
+  {
+    "name": "Thurnmyr's Spine",
+    "type": "Mountain range",
+    "x": 810.64,
+    "y": 718.73,
+    "description": "A steep mountain ridge rising amid the Dalian Range.",
+    "location": "East of Weeping Lake."
+  },
+  {
+    "name": "Weeping Lake",
+    "type": "Lake",
+    "x": 763.12,
+    "y": 704.46,
+    "description": "A lake beside the northwestern end of Thurnmyr’s Spine.",
+    "location": "East of Wulden."
+  },
+  {
+    "name": "Basin of Giants",
+    "type": "Lake",
+    "x": 741.44,
+    "y": 789.49,
+    "description": "A large inland lake in the Dalian Range.",
+    "location": "South of Weeping Lake."
+  },
+  {
+    "name": "Brackenloch",
+    "type": "Lake",
+    "x": 213.24,
+    "y": 586.53,
+    "description": "A large western lake with Ront on its eastern shore.",
+    "location": "West of the Skybreak Wall."
+  },
+  {
+    "name": "Fogwater Murk",
+    "type": "Wetland",
+    "x": 224.29,
+    "y": 512.88,
+    "description": "A sprawling wetland northwest of Ront.",
+    "location": "West of the mountains."
+  },
+  {
+    "name": "Marshside Wood",
+    "type": "Forest",
+    "x": 299.74,
+    "y": 538.32,
+    "description": "Woodland between the Fogwater Murk and the mountains.",
+    "location": "Northeast of Ront."
+  },
+  {
+    "name": "Sculpted Flatlands",
+    "type": "Plain",
+    "x": 239.92,
+    "y": 642.6,
+    "description": "Open lowlands south of Ront.",
+    "location": "Western Erithael."
+  },
+  {
+    "name": "Riftborne River",
+    "type": "River",
+    "x": 274.52,
+    "y": 554.26,
+    "description": "A river running from the forests northeast of Ront into Brackenloch.",
+    "location": "Western Erithael."
+  },
+  {
+    "name": "Blistering Wastes",
+    "type": "Plain",
+    "x": 247.01,
+    "y": 267.3,
+    "description": "A broad arid expanse crossed by several rivers.",
+    "location": "Northwestern Erithael."
+  },
+  {
+    "name": "Barren Veins",
+    "type": "Plain",
+    "x": 331.84,
+    "y": 213.51,
+    "description": "A stretch of arid land threaded by river channels.",
+    "location": "North of the Scorching Sands."
+  },
+  {
+    "name": "Scorching Sands",
+    "type": "Plain",
+    "x": 307.66,
+    "y": 326.88,
+    "description": "A vast desert region south of the Barren Veins.",
+    "location": "Western Erithael."
+  },
+  {
+    "name": "Crystal Run",
+    "type": "River",
+    "x": 299.12,
+    "y": 242.68,
+    "description": "A watercourse flowing south from the northern mountains.",
+    "location": "Across the Barren Veins."
+  },
+  {
+    "name": "Blisterflow",
+    "type": "River",
+    "x": 326.84,
+    "y": 241.44,
+    "description": "A river system crossing the northwestern arid lands.",
+    "location": "Across the Barren Veins."
+  },
+  {
+    "name": "The Glimore Hills",
+    "type": "Hill range",
+    "description": "Ore-rich hills bordering the northern section of the Skybreak Wall, known for veins of gold, platinum, palladium and osmium.",
+    "location": "Northern section of the Skybreak Wall; precise map position awaits confirmation."
+  },
+  {
+    "name": "The Dragon's Pass",
+    "type": "Landform",
+    "description": "A natural stone bridge spanning a ravine over the Dragon’s Ichor, offering a route to Velonar without crossing the swamp.",
+    "location": "Crosses the Dragon’s Ichor on the approach to Velonar; exact crossing awaits confirmation."
+  }
+];
+
+const categoryGroups = [
+  {name:"Mountains & hills", types:["Mountain range","Hill range"], color:"#a87638"},
+  {name:"Rivers & lakes", types:["River","Lake"], color:"#327d9d"},
+  {name:"Forests", types:["Forest"], color:"#467744"},
+  {name:"Plains & valleys", types:["Plain","Valley"], color:"#b5a451"},
+  {name:"Wetlands", types:["Wetland"], color:"#66734e"},
+  {name:"Distinctive landforms", types:["Landform"], color:"#9b6151"}
+];
+const groupFor = place => categoryGroups.find(group => group.types.includes(place.type));
+const geoHasPosition = place => Number.isFinite(place.x) && Number.isFinite(place.y);
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const initialPoliticalEntry = detailContent.innerHTML;
+let previousPoliticalEntry = initialPoliticalEntry;
+let selectedGeography = null;
+let categoryFilter = "all";
+
+const modeBar = document.createElement("div");
+modeBar.className = "atlas-mode-bar";
+modeBar.innerHTML = `<div class="atlas-mode-tabs" role="group" aria-label="Map view">
+  <button type="button" id="politicalMode" aria-pressed="true">Political</button>
+  <button type="button" id="geographyMode" aria-pressed="false">Geography</button>
+</div><label id="geographyFilterWrap" class="geography-filter" hidden>Landmark type
+  <select id="geographyFilter" aria-label="Filter geographical landmarks">
+    <option value="all">All geography</option>
+    ${categoryGroups.map((group,i)=>'<option value="'+i+'">'+escapeHtml(group.name)+'</option>').join("")}
+  </select>
+</label>`;
+viewport.before(modeBar);
+
+const mapKey = document.querySelector(".map-key");
+const originalMapKey = mapKey.innerHTML;
+const geographyMapKey = '<span><i class="key-swatch geo-marker-swatch"></i> Geographic landmark</span><span><i class="key-swatch geo-marker-swatch approximate"></i> Approximate location</span>';
+const settlementIndex = document.querySelector(".settlement-index");
+const geographyIndex = document.createElement("div");
+geographyIndex.className = "geography-index";
+geographyIndex.hidden = true;
+geographyIndex.innerHTML = `<p class="panel-kicker">GEOGRAPHICAL REGISTER</p>
+<label class="geography-search-label" for="geographySearch">Find a landmark</label>
+<input id="geographySearch" type="search" placeholder="Search names…" autocomplete="off">
+<p class="index-note" id="geoCount"></p>
+<div class="geography-list" id="geographyList"></div>`;
+settlementIndex.after(geographyIndex);
+
+const NS = "http://www.w3.org/2000/svg";
+const geoLayer = document.createElementNS(NS,"g");
+geoLayer.id = "geographyLayer";
+geoLayer.setAttribute("class","geography-layer");
+geoLayer.setAttribute("aria-label","Geographical landmarks");
+svg.appendChild(geoLayer);
+svg.setAttribute("role","group");
+svg.setAttribute("aria-label","Interactive atlas map of Erithael");
+
+function showGeographyEntry(place) {
+  selectedGeography = place;
+  const mapped = geoHasPosition(place);
+  detailContent.innerHTML = `<p class="panel-kicker">GEOGRAPHY · ${escapeHtml(place.type.toUpperCase())}</p>
+    <h2>${escapeHtml(place.name)}</h2>
+    <p>${escapeHtml(place.description)}</p>
+    <div class="panel-note"><strong>Location</strong><p>${escapeHtml(place.location)}</p>
+    ${!mapped ? "<strong>Map status</strong><p>Not yet pinned: precise location requires confirmation.</p>" :
+      place.approximate ? "<strong>Map status</strong><p>Approximate position based on the geographical record.</p>" : ""}
+    </div>`;
+  geoLayer.querySelectorAll(".geography-pin").forEach(pin=>{
+    const selected=pin.dataset.name===place.name;
+    pin.classList.toggle("selected",selected);
+    pin.setAttribute("aria-pressed",String(selected));
+  });
+  geographyIndex.querySelectorAll(".geography-entry").forEach(button=>{
+    const selected=button.dataset.name===place.name;
+    button.classList.toggle("selected",selected);
+    button.setAttribute("aria-pressed",String(selected));
+  });
+}
+
+function centerGeography(place) {
+  const w=mapWorld.clientWidth, h=mapWorld.clientHeight;
+  const unit=Math.min(w/938,h/931);
+  const x=(w-938*unit)/2 + place.x*unit;
+  const y=(h-931*unit)/2 + place.y*unit;
+  scale=2.5;
+  offsetX=viewport.clientWidth/2-x*scale;
+  offsetY=viewport.clientHeight/2-y*scale;
+  renderTransform();
+}
+
+function matchesGeography(place) {
+  const search=document.getElementById("geographySearch").value.trim().toLowerCase();
+  return (categoryFilter==="all" || categoryGroups[Number(categoryFilter)].types.includes(place.type))
+    && (!search || place.name.toLowerCase().includes(search));
+}
+
+function renderGeography() {
+  const visible=geographyData.filter(matchesGeography);
+  const list=document.getElementById("geographyList");
+  const mapped=visible.filter(geoHasPosition);
+  document.getElementById("geoCount").textContent = `${mapped.length} mapped · ${visible.length-mapped.length} awaiting position`;
+  geoLayer.replaceChildren();
+  mapped.forEach(place=>{
+    const pin=document.createElementNS(NS,"g");
+    pin.setAttribute("class","geography-pin"+(place.approximate?" approximate":"")+(place===selectedGeography?" selected":""));
+    pin.setAttribute("transform",`translate(${place.x} ${place.y})`);
+    pin.setAttribute("role","button");
+    pin.setAttribute("tabindex","0");
+    pin.setAttribute("aria-label",place.name+", "+place.type+(place.approximate?", approximate position":""));
+    pin.setAttribute("aria-pressed",String(place===selectedGeography));
+    pin.dataset.name=place.name;
+    pin.style.setProperty("--geo-color",groupFor(place).color);
+    pin.innerHTML=`<title>${escapeHtml(place.name)} — ${escapeHtml(place.type)}</title>
+      <circle class="geo-hit" r="8"></circle>
+      <circle class="geo-dot" r="4.4"></circle>
+      <text class="geo-map-label" y="-9" text-anchor="middle">${escapeHtml(place.name)}</text>`;
+    pin.addEventListener("click",()=>showGeographyEntry(place));
+    pin.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){event.preventDefault();showGeographyEntry(place);}
+    });
+    geoLayer.append(pin);
+  });
+  list.replaceChildren();
+  categoryGroups.forEach(group=>{
+    const items=visible.filter(place=>group.types.includes(place.type)).sort((a,b)=>a.name.localeCompare(b.name));
+    if(!items.length)return;
+    const section=document.createElement("section");
+    section.className="geography-category";
+    const heading=document.createElement("h3");
+    heading.innerHTML=`<i class="geo-legend-dot" style="--geo-color:${group.color}"></i>${escapeHtml(group.name)}`;
+    section.append(heading);
+    items.forEach(place=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="geography-entry"+(place===selectedGeography?" selected":"");
+      button.dataset.name=place.name;
+      button.setAttribute("aria-pressed",String(place===selectedGeography));
+      button.innerHTML=`<span>${escapeHtml(place.name)}</span>${geoHasPosition(place)?(place.approximate?'<small>Approx.</small>':''):'<small>Unmapped</small>'}`;
+      button.addEventListener("click",()=>{
+        if(geoHasPosition(place))centerGeography(place);
+        showGeographyEntry(place);
+        // On narrow displays, bring the selected entry into view.
+        if(window.matchMedia("(max-width: 950px)").matches)detailContent.scrollIntoView({block:"nearest"});
+      });
+      section.append(button);
+    });
+    list.append(section);
+  });
+  if(!visible.length){
+    const empty=document.createElement("p");
+    empty.className="index-note";
+    empty.textContent="No matching landmarks.";
+    list.append(empty);
+  }
+}
+function setAtlasMode(mode) {
+  if(mode===mapMode)return;
+  if(mapMode==="political")previousPoliticalEntry=detailContent.innerHTML;
+  mapMode=mode;
+  const geography=mode==="geography";
+  mapWorld.classList.toggle("geography",geography);
+  document.getElementById("politicalMode").setAttribute("aria-pressed",String(!geography));
+  document.getElementById("geographyMode").setAttribute("aria-pressed",String(geography));
+  document.getElementById("geographyFilterWrap").hidden=!geography;
+  settlementIndex.hidden=geography;
+  geographyIndex.hidden=!geography;
+  mapKey.innerHTML=geography?geographyMapKey:originalMapKey;
+  if(geography){
+    if(selectedGeography)showGeographyEntry(selectedGeography);
+    else detailContent.innerHTML='<p class="panel-kicker">GEOGRAPHICAL LANDMARKS</p><h2>Geography of Erithael</h2><p>Explore the named mountains, hills, forests, plains, waterways and other notable landforms. Select a marker or a name in the register.</p><div class="panel-note"><strong>Map positions</strong><p>Markers identify representative locations. Approximate sites are outlined; sites awaiting a precise location appear in the register only.</p></div>';
+    renderGeography();
+  }else detailContent.innerHTML=previousPoliticalEntry;
+  resetMap();
+}
+document.getElementById("geographyMode").addEventListener("click",()=>setAtlasMode("geography"));
+document.getElementById("politicalMode").addEventListener("click",()=>setAtlasMode("political"));
+document.getElementById("geographyFilter").addEventListener("change",event=>{categoryFilter=event.target.value;renderGeography();});
+document.getElementById("geographySearch").addEventListener("input",renderGeography);
+renderGeography();
