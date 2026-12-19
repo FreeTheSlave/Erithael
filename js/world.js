@@ -91,13 +91,124 @@ const territoryData = {
 // Confirmed settlement coordinates should be added here later.
 // Coordinates use the 938 x 931 SVG viewBox, not screen pixels.
 // Example: { name: "Velonar", x: 420, y: 530, type: "City" }
-const landmarks = [{ name: "Garn's Hill", x: 543.6, y: 597.3, type: "Capital City" }];
-
-const settlements = [
-  "Velonar", "Paravel", "Luminar", "Athmyr", "Deephaven", "Whitegrove",
-  "Everlight", "Derithel", "Atrical", "Garn's Hill", "Greylake", "Ront",
-  "Kul Morut", "Twinbridge", "Aurilon", "Goldshore"
+const landmarks = [
+  {
+    "name": "Velonar",
+    "x": 391.58,
+    "y": 425.22,
+    "type": "Free City"
+  },
+  {
+    "name": "Paravel",
+    "x": 625.33,
+    "y": 393.88,
+    "type": "City"
+  },
+  {
+    "name": "Athmyr",
+    "x": 657.65,
+    "y": 431.18,
+    "type": "Settlement"
+  },
+  {
+    "name": "Ront",
+    "x": 239.01,
+    "y": 579.64,
+    "type": "Free City"
+  },
+  {
+    "name": "Atrical",
+    "x": 390.08,
+    "y": 567.7,
+    "type": "City"
+  },
+  {
+    "name": "Everlight",
+    "x": 473.51,
+    "y": 593.81,
+    "type": "Settlement"
+  },
+  {
+    "name": "Garn's Hill",
+    "x": 543.41,
+    "y": 598.29,
+    "type": "Capital City"
+  },
+  {
+    "name": "Greylake",
+    "x": 638.86,
+    "y": 608.73,
+    "type": "Settlement"
+  },
+  {
+    "name": "Deephaven",
+    "x": 836.53,
+    "y": 679.6,
+    "type": "Free City"
+  },
+  {
+    "name": "Luminar",
+    "x": 646.38,
+    "y": 697.5,
+    "type": "City"
+  },
+  {
+    "name": "Wulden",
+    "x": 698.24,
+    "y": 690.04,
+    "type": "Village"
+  },
+  {
+    "name": "Whitegrove",
+    "x": 544.16,
+    "y": 704.22,
+    "type": "Settlement"
+  },
+  {
+    "name": "Derithel",
+    "x": 638.11,
+    "y": 777.33,
+    "type": "Town"
+  },
+  {
+    "name": "Kul Morut",
+    "x": 414.88,
+    "y": 798.96,
+    "type": "Town"
+  },
+  {
+    "name": "Twinbridge",
+    "x": 313.42,
+    "y": 822.83,
+    "type": "Settlement"
+  },
+  {
+    "name": "Aurilon",
+    "x": 401.36,
+    "y": 857.89,
+    "type": "City"
+  },
+  {
+    "name": "Goldshore",
+    "x": 443.45,
+    "y": 900.41,
+    "type": "Settlement"
+  },
+  {
+    "name": "Carimath",
+    "x": 767.39,
+    "y": 566.21,
+    "type": "Town"
+  },
+  {
+    "name": "Calithwyn",
+    "x": 217.21,
+    "y": 716.9,
+    "type": "Settlement"
+  }
 ];
+
+const settlements = landmarks.map(place => place.name);
 
 const viewport = document.getElementById("mapViewport");
 const mapWorld = document.getElementById("mapWorld");
@@ -240,7 +351,7 @@ settlements.forEach(name => {
       offsetX = viewport.clientWidth / 2 - place.x / 938 * mapWorld.offsetWidth * scale;
       offsetY = viewport.clientHeight / 2 - place.y / 931 * mapWorld.offsetHeight * scale;
       renderTransform();
-      detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p><h2>${place.name}</h2><p>Capital of the central kingdom.</p>`;
+      detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of the central kingdom." : "Settlement record awaiting further lore."}</p>`;
       return;
     }
     detailContent.innerHTML = `<p class="panel-kicker">SETTLEMENT REGISTER</p><h2>${name}</h2><p>This settlement is in the world register. Its map position and political affiliation have not yet been assigned in this draft.</p>`;
