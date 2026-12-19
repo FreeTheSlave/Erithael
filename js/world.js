@@ -332,6 +332,12 @@ const additionalSettlementLore = {
   "Wulden": "<p><em>The Guardian Village</em></p><div class=\"panel-note\"><strong>Ruler</strong><p>Lord Traglic Kyne</p><strong>Population</strong><p>960</p><strong>Demographics</strong><p>Human 55% · Dwarf 30% · Half-Orc 10% · Elf 4% · Halfling 1%</p><strong>Populace Traits</strong><p>Calm, feigned peace, sense of paranoia</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorer: Yes<br>Weaponsmith: Yes<br>Horse breeder: Yes<br>Dog breeder: Yes<br>Magic shop: No<br>Sages: 1<br>Library: Personal for nobility<br>Inn quality: Moderate</p></div>"
 };
 
+const heraldryFiles = {"Aurilon":"Aurilon.png","Deephaven":"Deephaven.png","Garn's Hill":"Garn's Hill.png","Kul Morut":"Kul' Morut.png","Kul' Morut":"Kul' Morut.png","Paravel":"Paravel.png"};
+function settlementHeraldry(place) {
+  const file = heraldryFiles[place.name];
+  return file ? '<img class="settlement-heraldry" style="float:right;width:92px;max-width:30%;height:auto;margin:0 0 12px 12px;object-fit:contain" src="assets/Heraldry/' + encodeURIComponent(file) + '" alt="Coat of arms">' : "";
+}
+
 function settlementLore(place) {
   return place.name === "Garn\u0027s Hill" ? "<div class=\"panel-note\"><strong>Ruler</strong><p>Lady Hilda Hillguard</p><strong>Population</strong><p>Approximately 3,790</p><strong>Demographics</strong><p>Human 80% · Dwarf 12% · Gnome 5% · Halfling 3%</p><strong>Populace Traits</strong><p>Stalwart, arrogant, tense</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorers: Multiple<br>Weaponsmith: Yes<br>Horse breeder: Yes<br>Dog breeder: No<br>Magic shop: No<br>Sages: 1<br>Apothecary: Large, herbalist focus<br>Library: Small, public<br>Inn quality: Good</p></div>" : (additionalSettlementLore[place.name] || "");
 }
@@ -347,7 +353,7 @@ function renderLandmarks() {
     group.setAttribute("aria-label", place.name);
     group.setAttribute("role", "button");
     group.addEventListener("click", () => {
-      detailContent.innerHTML = `<p class="panel-kicker">${place.type || "LANDMARK"}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Entry awaiting public-facing description."}</p>${settlementLore(place)}`;
+      detailContent.innerHTML = `<p class="panel-kicker">${place.type || "LANDMARK"}</p>${settlementHeraldry(place)}<h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Entry awaiting public-facing description."}</p>${settlementLore(place)}`;
     });
     layer.appendChild(group);
   });
@@ -369,7 +375,7 @@ settlements.forEach(name => {
       offsetX = viewport.clientWidth / 2 - place.x / 938 * mapWorld.offsetWidth * scale;
       offsetY = viewport.clientHeight / 2 - place.y / 931 * mapWorld.offsetHeight * scale;
       renderTransform();
-      detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Settlement record awaiting further lore."}</p>${settlementLore(place)}`;
+      detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p>${settlementHeraldry(place)}<h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Settlement record awaiting further lore."}</p>${settlementLore(place)}`;
       return;
     }
     detailContent.innerHTML = `<p class="panel-kicker">SETTLEMENT REGISTER</p><h2>${name}</h2><p>This settlement is in the world register. Its map position and political affiliation have not yet been assigned in this draft.</p>`;
