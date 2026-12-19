@@ -153,3 +153,6 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 42px); }
 .territory.kingdom[data-id]:hover, .territory.kingdom[data-id].selected, .territory.free-city:hover, .territory.free-city.selected { fill-opacity: .55; }
 .key-swatch.kingdom { background: linear-gradient(90deg,#8545bd 0 20%,#e5a52d 20% 40%,#bfc4cb 40% 60%,#fff 60% 80%,#145c32 80%); }
 .key-swatch.free-city { background: #383b40; }
+
+/* Deephaven retains its own maritime color. */
+.territory.free-city[data-id="free-city-east"] { fill: #74c9ad; stroke: #398b75; }
