@@ -299,7 +299,7 @@ function showTerritory(id) {
   document.querySelectorAll(".territory").forEach(path => path.classList.toggle("selected", path.dataset.id === id));
   detailContent.innerHTML = `
     <p class="panel-kicker">${item.type.toUpperCase()} · ${item.status.toUpperCase()}</p>
-    <h2>${item.name}</h2>
+    ${settlementHeraldry({name: item.capital})}<h2>${item.name}</h2>
     <p>${item.description}</p>
     <div class="panel-note">
       <strong>Capital</strong><p>${item.capital}</p>
