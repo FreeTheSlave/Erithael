@@ -47,125 +47,144 @@
 
               <g class="political-overlays" id="politicalOverlays">
                 <!--
-                  Refined first-pass borders. The red circles are treated as
-                  approximate political cores, not boundary lines. Gaps between
-                  territories are intentional no-man's land / unsettled country.
-                  Boundaries are guided by visible mountain ridges, rivers,
-                  coastlines, and major terrain transitions.
+                  TERRAIN-TRACED DRAFT 3
+                  These boundaries are traced as a sequence of geographical decisions:
+                  mountain crests, foothills, river corridors, forest edges and coast.
+                  The marked circles indicate approximate political cores only.
+                  Uncovered spaces are intentionally unclaimed frontier.
                 -->
 
-                <!-- Northeastern Kingdom: northern and western mountain arcs,
-                     eastern coast, and southern forest/river transition. -->
+                <!-- Northeastern realm:
+                     northern edge follows the broken crest of the northern range;
+                     west edge uses the mountain spur and pass; southern edge follows
+                     the woodland/river transition before meeting the eastern coast. -->
                 <path class="territory kingdom" data-id="kingdom-northeast"
-                  d="M 562,377
-                     L 578,369 594,369 610,373 628,369 645,371
-                     L 663,369 680,373 698,371 716,375
-                     L 735,375 752,379 770,380 787,385
-                     L 804,389 820,397 837,408 850,419
-                     L 846,432 835,440 820,443 804,448
-                     L 790,453 779,461 771,474 766,490
-                     L 756,502 742,511 728,519 711,526
-                     L 694,531 677,532 661,526 646,517
-                     L 632,508 618,496 606,484 594,472
-                     L 583,457 573,442 563,426 555,410
-                     L 551,394 Z">
-                  <title>Northeastern Kingdom — working territory</title>
+                  d="M 548,389
+                     L 553,378 560,370 568,369 576,362 584,367
+                     L 592,359 600,364 608,357 617,364 625,359
+                     L 634,365 643,360 651,367 660,362 669,369
+                     L 678,364 687,371 696,367 706,374 716,369
+                     L 725,377 735,372 744,381 754,377 764,385
+                     L 774,382 785,390 796,388 807,397 818,397
+                     L 829,405 840,411 849,420
+                     L 845,429 838,435 841,442 832,447 826,455
+                     L 816,457 809,466 799,468 790,478 780,481
+                     L 771,491 760,494 751,504 740,507 730,515
+                     L 718,516 708,523 696,520 686,525 675,518
+                     L 664,521 653,513 643,516 634,506 622,504
+                     L 614,494 603,490 596,478 586,472 581,459
+                     L 572,452 568,439 560,430 557,416 550,408
+                     L 553,398 Z">
+                  <title>Northeastern Kingdom — terrain-traced draft</title>
                 </path>
 
-                <!-- West-central Kingdom: valley and upland pocket bounded
-                     by the western mountain wall and the ridges to the south. -->
+                <!-- West-central realm:
+                     northern line skirts the foothills below the cross-range;
+                     western edge follows the steep mountain front; southern edge
+                     turns along the stream and the broken woodland margin. -->
                 <path class="territory kingdom" data-id="kingdom-west-central"
-                  d="M 357,553
-                     L 369,546 381,543 394,545 408,548
-                     L 421,550 434,552 447,557 460,560
-                     L 473,566 484,574 490,586 493,598
-                     L 491,609 481,616 468,620 453,621
-                     L 438,618 424,615 410,611 397,605
-                     L 385,598 375,588 366,576 359,565 Z">
-                  <title>West-central Kingdom — working territory</title>
+                  d="M 355,548
+                     L 365,544 373,537 382,540 390,534 399,540
+                     L 409,536 418,543 428,539 437,546 447,542
+                     L 456,549 466,546 475,554 484,556 491,565
+                     L 497,575 493,583 499,591 493,599 490,608
+                     L 480,610 472,617 461,613 452,619 440,614
+                     L 429,617 418,610 407,613 397,604 386,604
+                     L 378,594 369,590 365,579 357,571 360,560 Z">
+                  <title>West-central Kingdom — terrain-traced draft</title>
                 </path>
 
-                <!-- Central Kingdom: bounded loosely by the local river system,
-                     upland edges, and the lake/woodland transition. -->
+                <!-- Central realm:
+                     a narrow river-valley territory. Its northern and eastern
+                     limits follow the visible stream branches and low ridges;
+                     the southern edge is left short of the next mountain wall. -->
                 <path class="territory kingdom" data-id="kingdom-central"
-                  d="M 520,581
-                     L 535,576 550,577 565,580 580,582
-                     L 594,584 608,588 620,591 634,596
-                     L 646,603 651,614 650,625 642,635
-                     L 629,641 614,644 599,644 584,641
-                     L 570,637 557,631 545,623 535,613
-                     L 527,601 522,591 Z">
-                  <title>Central Kingdom — working territory</title>
+                  d="M 519,581
+                     L 528,576 537,579 545,573 553,578 562,574
+                     L 570,581 579,577 587,584 596,581 604,589
+                     L 613,586 621,594 630,592 638,601 646,603
+                     L 650,612 644,619 648,627 638,633 630,629
+                     L 621,637 612,633 603,640 593,634 584,638
+                     L 575,631 565,633 557,624 547,622 541,612
+                     L 532,609 529,598 520,592 Z">
+                  <title>Central Kingdom — terrain-traced draft</title>
                 </path>
 
-                <!-- Southeastern Kingdom: river basin and forest country,
-                     with the southern mountain chain as its strongest boundary. -->
+                <!-- Southeastern realm:
+                     northern frontier follows the uneven forest/grassland edge;
+                     east follows the river bends and woodland margin; south and
+                     southwest follow the actual long mountain wall and its spurs. -->
                 <path class="territory kingdom" data-id="kingdom-southeast"
-                  d="M 526,682
-                     L 543,675 561,674 580,676 598,679
-                     L 617,682 635,684 653,687 671,689
-                     L 689,694 705,702 717,713 723,727
-                     L 724,742 719,756 710,768 698,778
-                     L 684,786 669,792 652,795 635,793
-                     L 619,789 604,783 590,775 577,765
-                     L 564,753 552,740 542,725 534,710
-                     L 528,696 Z">
-                  <title>Southeastern Kingdom — working territory</title>
+                  d="M 526,681
+                     L 536,674 544,676 552,668 561,671 570,665
+                     L 580,671 589,667 598,674 608,670 617,678
+                     L 627,675 636,682 646,679 656,686 666,683
+                     L 676,690 687,687 697,695 708,693 718,701
+                     L 725,710 721,720 728,729 724,740 730,750
+                     L 724,760 728,771 718,779 713,791 701,795
+                     L 692,806 680,807 670,818 657,813 647,821
+                     L 635,814 624,817 614,806 603,806 594,794
+                     L 582,790 575,778 563,773 555,760 544,754
+                     L 539,740 529,730 531,716 523,705 529,694 Z">
+                  <title>Southeastern Kingdom — terrain-traced draft</title>
                 </path>
 
-                <!-- Southwestern Kingdom: the coast forms the southern edge;
-                     the northern/eastern edge follows the mountain and river
-                     country. Its boundary intentionally leaves a gap to the
-                     southeastern kingdom. -->
+                <!-- Southwestern realm:
+                     northwest border follows the mountain-front foothills;
+                     northeast edge respects the great river and mountain barrier;
+                     southern edge follows the coast, leaving the snowy highlands
+                     beyond the ridge outside the kingdom. -->
                 <path class="territory kingdom" data-id="kingdom-southwest"
-                  d="M 300,759
-                     L 313,752 328,748 344,747 359,750
-                     L 374,752 389,757 404,763 418,771
-                     L 433,780 447,790 460,802 472,815
-                     L 484,829 496,842 505,856 511,870
-                     L 512,884 506,897 496,907 481,915
-                     L 463,922 444,927 424,929 404,927
-                     L 385,921 368,913 352,902 338,889
-                     L 325,875 314,860 304,844 297,828
-                     L 293,811 294,794 296,777 Z">
-                  <title>Southwestern Kingdom — working territory</title>
+                  d="M 292,758
+                     L 302,751 311,754 319,746 328,751 337,744
+                     L 346,750 354,744 363,751 372,747 381,755
+                     L 390,752 399,761 409,759 418,769 428,768
+                     L 438,779 447,780 456,792 466,795 475,807
+                     L 485,815 490,828 501,838 505,851 514,863
+                     L 511,876 516,888 509,899 497,905 489,914
+                     L 475,916 465,925 451,920 438,927 425,920
+                     L 411,925 398,916 384,919 373,908 360,909
+                     L 349,896 337,893 329,879 317,871 313,856
+                     L 303,846 302,831 294,821 298,806 291,794
+                     L 297,781 Z">
+                  <title>Southwestern Kingdom — terrain-traced draft</title>
                 </path>
 
-                <!-- Free City territories remain compact and independent.
-                     Their borders do not connect to the kingdoms. -->
+                <!-- Free Cities:
+                     small, locally bounded jurisdictions. Their edges are
+                     deliberately discontinuous in character and do not imply
+                     that the surrounding wilderness is claimed. -->
                 <path class="territory free-city" data-id="free-city-northwest"
-                  d="M 361,405
-                     L 370,399 380,397 391,399 401,404
-                     L 409,412 414,421 413,431 407,439
-                     L 397,445 385,447 374,443 365,436
-                     L 359,426 357,416 Z">
-                  <title>Northwestern Free City — working territory</title>
+                  d="M 358,418
+                     L 363,410 370,407 374,400 382,403 389,397
+                     L 397,403 405,405 410,413 416,420 411,428
+                     L 414,435 405,440 397,444 388,441 380,447
+                     L 371,440 364,438 360,429 Z">
+                  <title>Northwestern Free City — local jurisdiction draft</title>
                 </path>
-
                 <path class="territory free-city" data-id="free-city-west"
-                  d="M 217,560
-                     L 226,554 236,554 245,559 252,568
-                     L 255,579 252,590 245,598 235,602
-                     L 225,599 218,591 214,580 214,570 Z">
-                  <title>Western Free City — working territory</title>
+                  d="M 214,574
+                     L 218,565 225,563 230,555 238,560 244,555
+                     L 250,565 255,572 251,580 255,588 247,594
+                     L 239,600 231,595 223,598 218,589 Z">
+                  <title>Western Free City — local jurisdiction draft</title>
                 </path>
-
                 <path class="territory free-city" data-id="free-city-southwest"
-                  d="M 151,677
-                     L 162,668 176,665 190,669 204,676
-                     L 217,685 228,696 233,708 229,720
-                     L 219,731 205,738 190,739 176,734
-                     L 163,725 153,713 147,699 146,687 Z">
-                  <title>Southwestern Free City — working territory</title>
+                  d="M 147,695
+                     L 151,684 160,680 165,671 176,674 184,666
+                     L 194,672 204,673 211,683 222,689 228,699
+                     L 234,709 227,718 230,726 219,732 207,737
+                     L 196,731 185,738 175,729 164,725 158,715
+                     L 150,710 Z">
+                  <title>Southwestern Free City — local jurisdiction draft</title>
                 </path>
-
                 <path class="territory free-city" data-id="free-city-east"
-                  d="M 802,665
-                     L 813,658 825,656 837,660 848,668
-                     L 856,679 859,691 855,703 846,713
-                     L 834,719 821,718 810,711 802,701
-                     L 798,689 799,677 Z">
-                  <title>Eastern Free City — working territory</title>
+                  d="M 798,684
+                     L 804,675 813,673 820,664 830,668 837,661
+                     L 847,670 854,678 858,689 853,698 858,706
+                     L 848,713 838,719 827,714 818,719 809,709
+                     L 801,704 796,694 Z">
+                  <title>Eastern Free City — local jurisdiction draft</title>
                 </path>
               </g>
 
@@ -189,7 +208,7 @@
           <p>Select one of the highlighted territories to inspect its entry.</p>
           <div class="panel-note">
             <strong>Map status</strong>
-            <p>Territorial outlines are an initial draft based on the marked regions. They follow visible geographical features where possible and are not yet final borders.</p>
+            <p>Territorial outlines are a geographical draft traced against visible mountain crests, river corridors, forest margins and coastlines. Uncovered areas are intentionally unclaimed; borders remain subject to review.</p>
           </div>
         </div>
         <div class="panel-divider"></div>
