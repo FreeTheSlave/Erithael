@@ -33,13 +33,13 @@ const territoryData = {
     "notes": "Official kingdom name and public lore await confirmation."
   },
   "kingdom-southeast": {
-    "name": "Luminar Region",
+    "name": "The Illumarion Kingdom",
     "type": "Kingdom",
-    "status": "Working geographic name",
-    "description": "The mountain foothills enclose the southern basin; the northern and eastern frontiers follow river, woodland and hill-country transitions. Wulden also lies within this outline.",
-    "capital": "Not yet established",
+    "status": "The Kingdom of Light",
+    "description": "A radiant realm of fertile river-fed lands, guided by philosophical leadership, structured governance, enlightenment and unity.",
+    "capital": "Luminar",
     "ruler": "Not yet established",
-    "notes": "Official kingdom name and public lore await confirmation."
+    "notes": "The Kingdom of Light."
   },
   "kingdom-southwest": {
     "name": "Aurilon Region",
