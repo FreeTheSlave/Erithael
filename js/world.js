@@ -215,7 +215,7 @@ function renderLandmarks() {
   landmarks.forEach(place => {
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
     group.setAttribute("class", "landmark-pin");
-    group.setAttribute("transform", `translate(${place.x} ${place.y})`);
+    group.setAttribute("transform", `translate(${place.x} ${place.y}) scale(0.45)`);
     group.innerHTML = `<circle r="7"></circle>${place.type === "Capital City" ? '<path d="M0 -5 L1.5 -1.5 L5 -1.5 L2.5 1 L3.5 5 L0 3 L-3.5 5 L-2.5 1 L-5 -1.5 L-1.5 -1.5 Z" fill="#45351c" pointer-events="none"></path>' : ""}<text x="11" y="4">${place.name}</text>`;
     group.addEventListener("click", () => {
       detailContent.innerHTML = `<p class="panel-kicker">${place.type || "LANDMARK"}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of the central kingdom." : "Entry awaiting public-facing description."}</p>`;
