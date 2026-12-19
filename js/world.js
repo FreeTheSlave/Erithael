@@ -320,6 +320,10 @@ document.querySelectorAll(".territory").forEach(path => {
   path.setAttribute("role", "button");
 });
 
+function settlementLore(place) {
+  return place.name === "Garn\u0027s Hill" ? "<div class=\"panel-note\"><strong>Ruler</strong><p>Lady Hilda Hillguard</p><strong>Population</strong><p>Approximately 3,790</p><strong>Demographics</strong><p>Human 80% · Dwarf 12% · Gnome 5% · Halfling 3%</p><strong>Populace Traits</strong><p>Stalwart, arrogant, tense</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorers: Multiple<br>Weaponsmith: Yes<br>Horse breeder: Yes<br>Dog breeder: No<br>Magic shop: No<br>Sages: 1<br>Apothecary: Large, herbalist focus<br>Library: Small, public<br>Inn quality: Good</p></div>" : "";
+}
+
 function renderLandmarks() {
   const layer = document.getElementById("landmarkLayer");
   layer.innerHTML = "";
@@ -331,7 +335,7 @@ function renderLandmarks() {
     group.setAttribute("aria-label", place.name);
     group.setAttribute("role", "button");
     group.addEventListener("click", () => {
-      detailContent.innerHTML = `<p class="panel-kicker">${place.type || "LANDMARK"}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Entry awaiting public-facing description."}</p>`;
+      detailContent.innerHTML = `<p class="panel-kicker">${place.type || "LANDMARK"}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Entry awaiting public-facing description."}</p>${settlementLore(place)}`;
     });
     layer.appendChild(group);
   });
@@ -353,7 +357,7 @@ settlements.forEach(name => {
       offsetX = viewport.clientWidth / 2 - place.x / 938 * mapWorld.offsetWidth * scale;
       offsetY = viewport.clientHeight / 2 - place.y / 931 * mapWorld.offsetHeight * scale;
       renderTransform();
-      detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Settlement record awaiting further lore."}</p>`;
+      detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of " + (Object.values(territoryData).find(t => t.capital === place.name)?.name || "its kingdom") + "." : "Settlement record awaiting further lore."}</p>${settlementLore(place)}`;
       return;
     }
     detailContent.innerHTML = `<p class="panel-kicker">SETTLEMENT REGISTER</p><h2>${name}</h2><p>This settlement is in the world register. Its map position and political affiliation have not yet been assigned in this draft.</p>`;
