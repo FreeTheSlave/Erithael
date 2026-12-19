@@ -28,7 +28,7 @@ const territoryData = {
     "type": "Kingdom",
     "status": "Working geographic name",
     "description": "Garn's Hill and Greylake sit in the same hill country, separated from neighbouring kingdoms by river and woodland frontiers.",
-    "capital": "Not yet established",
+    "capital": "Garn\u0027s Hill",
     "ruler": "Not yet established",
     "notes": "Official kingdom name and public lore await confirmation."
   },
