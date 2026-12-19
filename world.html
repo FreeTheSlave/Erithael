@@ -35,14 +35,9 @@
         <div class="map-viewport" id="mapViewport">
           <div class="map-world" id="mapWorld">
             <svg id="worldMap" viewBox="0 0 938 931" role="img" aria-label="Map of Erithael with draft kingdom and free-city territories">
-<image
-  href="assets/ErithaelRebuilt.jpg"
-  x="0"
-  y="0"
-  width="938"
-  height="931"
-  preserveAspectRatio="xMidYMid meet">
-</image>              <!--
+              <image href="assets/ErithaelRebuilt.jpg" x="0" y="0" width="938" height="931" preserveAspectRatio="none"></image>
+
+              <!--
                 DRAFT TERRITORY POLYGONS.
                 The red hand-drawn circles are treated as approximate territorial
                 extents. These paths deliberately bend toward visible ridgelines,
@@ -51,104 +46,126 @@
               -->
 
               <g class="political-overlays" id="politicalOverlays">
+                <!--
+                  Refined first-pass borders. The red circles are treated as
+                  approximate political cores, not boundary lines. Gaps between
+                  territories are intentional no-man's land / unsettled country.
+                  Boundaries are guided by visible mountain ridges, rivers,
+                  coastlines, and major terrain transitions.
+                -->
+
+                <!-- Northeastern Kingdom: northern and western mountain arcs,
+                     eastern coast, and southern forest/river transition. -->
                 <path class="territory kingdom" data-id="kingdom-northeast"
-                  d="M 558,373
-                     C 586,367 614,365 645,367
-                     L 690,365 725,369 760,367 794,372
-                     L 826,381 849,402 850,426
-                     L 838,447 815,456 792,463
-                     C 782,482 778,500 762,512
-                     C 746,526 725,535 704,538
-                     C 683,537 666,527 648,514
-                     L 625,503 603,487 585,470
-                     C 568,455 557,436 552,416
-                     C 548,400 550,385 558,373 Z">
-                  <title>Kingdom territory — northeastern region (working label)</title>
+                  d="M 562,377
+                     L 578,369 594,369 610,373 628,369 645,371
+                     L 663,369 680,373 698,371 716,375
+                     L 735,375 752,379 770,380 787,385
+                     L 804,389 820,397 837,408 850,419
+                     L 846,432 835,440 820,443 804,448
+                     L 790,453 779,461 771,474 766,490
+                     L 756,502 742,511 728,519 711,526
+                     L 694,531 677,532 661,526 646,517
+                     L 632,508 618,496 606,484 594,472
+                     L 583,457 573,442 563,426 555,410
+                     L 551,394 Z">
+                  <title>Northeastern Kingdom — working territory</title>
                 </path>
 
+                <!-- West-central Kingdom: valley and upland pocket bounded
+                     by the western mountain wall and the ridges to the south. -->
                 <path class="territory kingdom" data-id="kingdom-west-central"
-                  d="M 356,548
-                     C 378,540 404,541 425,546
-                     L 450,550 472,563
-                     C 482,579 488,594 492,611
-                     L 491,630 480,648
-                     C 459,657 435,659 413,654
-                     L 391,646 372,632 357,613
-                     C 349,595 348,574 356,548 Z">
-                  <title>Kingdom territory — west-central region (working label)</title>
+                  d="M 357,553
+                     L 369,546 381,543 394,545 408,548
+                     L 421,550 434,552 447,557 460,560
+                     L 473,566 484,574 490,586 493,598
+                     L 491,609 481,616 468,620 453,621
+                     L 438,618 424,615 410,611 397,605
+                     L 385,598 375,588 366,576 359,565 Z">
+                  <title>West-central Kingdom — working territory</title>
                 </path>
 
+                <!-- Central Kingdom: bounded loosely by the local river system,
+                     upland edges, and the lake/woodland transition. -->
                 <path class="territory kingdom" data-id="kingdom-central"
-                  d="M 519,579
-                     C 543,574 568,578 590,583
-                     L 621,588 648,598
-                     L 654,616 650,638
-                     C 633,651 610,657 586,657
-                     L 559,652 537,642
-                     C 524,629 518,612 518,595 Z">
-                  <title>Kingdom territory — central region (working label)</title>
+                  d="M 520,581
+                     L 535,576 550,577 565,580 580,582
+                     L 594,584 608,588 620,591 634,596
+                     L 646,603 651,614 650,625 642,635
+                     L 629,641 614,644 599,644 584,641
+                     L 570,637 557,631 545,623 535,613
+                     L 527,601 522,591 Z">
+                  <title>Central Kingdom — working territory</title>
                 </path>
 
+                <!-- Southeastern Kingdom: river basin and forest country,
+                     with the southern mountain chain as its strongest boundary. -->
                 <path class="territory kingdom" data-id="kingdom-southeast"
-                  d="M 520,682
-                     C 550,672 579,674 608,679
-                     L 641,683 674,685 704,696
-                     L 724,714 727,737
-                     C 721,755 709,771 693,784
-                     L 670,794 641,799 611,793
-                     L 584,785 559,774 540,758
-                     C 526,740 519,719 517,700 Z">
-                  <title>Kingdom territory — southeastern region (working label)</title>
+                  d="M 526,682
+                     L 543,675 561,674 580,676 598,679
+                     L 617,682 635,684 653,687 671,689
+                     L 689,694 705,702 717,713 723,727
+                     L 724,742 719,756 710,768 698,778
+                     L 684,786 669,792 652,795 635,793
+                     L 619,789 604,783 590,775 577,765
+                     L 564,753 552,740 542,725 534,710
+                     L 528,696 Z">
+                  <title>Southeastern Kingdom — working territory</title>
                 </path>
 
+                <!-- Southwestern Kingdom: the coast forms the southern edge;
+                     the northern/eastern edge follows the mountain and river
+                     country. Its boundary intentionally leaves a gap to the
+                     southeastern kingdom. -->
                 <path class="territory kingdom" data-id="kingdom-southwest"
-                  d="M 300,756
-                     C 326,744 354,743 380,746
-                     L 409,751 437,757 464,769
-                     L 489,788 507,810 516,835
-                     L 513,860 501,884 483,907
-                     L 458,925 431,931 400,928
-                     L 372,917 349,902 329,882
-                     L 311,858 299,833 294,807
-                     C 292,787 294,770 300,756 Z">
-                  <title>Kingdom territory — southwestern region (working label)</title>
+                  d="M 300,759
+                     L 313,752 328,748 344,747 359,750
+                     L 374,752 389,757 404,763 418,771
+                     L 433,780 447,790 460,802 472,815
+                     L 484,829 496,842 505,856 511,870
+                     L 512,884 506,897 496,907 481,915
+                     L 463,922 444,927 424,929 404,927
+                     L 385,921 368,913 352,902 338,889
+                     L 325,875 314,860 304,844 297,828
+                     L 293,811 294,794 296,777 Z">
+                  <title>Southwestern Kingdom — working territory</title>
                 </path>
 
-                <!-- Four independent free-city territories, matching the blue marks. -->
+                <!-- Free City territories remain compact and independent.
+                     Their borders do not connect to the kingdoms. -->
                 <path class="territory free-city" data-id="free-city-northwest"
-                  d="M 360,401 C 369,392 385,391 399,397
-                     C 411,404 420,416 418,429
-                     C 414,442 402,451 388,451
-                     C 374,450 361,442 356,430
-                     C 352,419 353,409 360,401 Z">
-                  <title>Free City — northwestern interior (working label)</title>
+                  d="M 361,405
+                     L 370,399 380,397 391,399 401,404
+                     L 409,412 414,421 413,431 407,439
+                     L 397,445 385,447 374,443 365,436
+                     L 359,426 357,416 Z">
+                  <title>Northwestern Free City — working territory</title>
                 </path>
 
                 <path class="territory free-city" data-id="free-city-west"
-                  d="M 216,557 C 225,548 239,548 250,554
-                     C 260,562 261,577 256,589
-                     C 250,601 237,609 225,604
-                     C 214,598 210,584 212,572
-                     C 212,566 213,561 216,557 Z">
-                  <title>Free City — western interior (working label)</title>
+                  d="M 217,560
+                     L 226,554 236,554 245,559 252,568
+                     L 255,579 252,590 245,598 235,602
+                     L 225,599 218,591 214,580 214,570 Z">
+                  <title>Western Free City — working territory</title>
                 </path>
 
                 <path class="territory free-city" data-id="free-city-southwest"
-                  d="M 151,671 C 165,660 184,658 202,665
-                     L 224,676 238,691 235,711
-                     C 227,728 211,741 192,743
-                     C 174,741 158,731 148,716
-                     C 141,701 142,684 151,671 Z">
-                  <title>Free City — southwestern highlands (working label)</title>
+                  d="M 151,677
+                     L 162,668 176,665 190,669 204,676
+                     L 217,685 228,696 233,708 229,720
+                     L 219,731 205,738 190,739 176,734
+                     L 163,725 153,713 147,699 146,687 Z">
+                  <title>Southwestern Free City — working territory</title>
                 </path>
 
                 <path class="territory free-city" data-id="free-city-east"
-                  d="M 800,666 C 814,657 832,658 846,666
-                     C 859,675 866,688 863,701
-                     C 858,715 844,724 829,724
-                     C 814,723 801,714 797,701
-                     C 794,688 795,675 800,666 Z">
-                  <title>Free City — eastern interior (working label)</title>
+                  d="M 802,665
+                     L 813,658 825,656 837,660 848,668
+                     L 856,679 859,691 855,703 846,713
+                     L 834,719 821,718 810,711 802,701
+                     L 798,689 799,677 Z">
+                  <title>Eastern Free City — working territory</title>
                 </path>
               </g>
 
