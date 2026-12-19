@@ -91,7 +91,7 @@ const territoryData = {
 // Confirmed settlement coordinates should be added here later.
 // Coordinates use the 938 x 931 SVG viewBox, not screen pixels.
 // Example: { name: "Velonar", x: 420, y: 530, type: "City" }
-const landmarks = [];
+const landmarks = [{ name: "Garn's Hill", x: 543.6, y: 597.3, type: "Capital City" }];
 
 const settlements = [
   "Velonar", "Paravel", "Luminar", "Athmyr", "Deephaven", "Whitegrove",
@@ -216,9 +216,9 @@ function renderLandmarks() {
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
     group.setAttribute("class", "landmark-pin");
     group.setAttribute("transform", `translate(${place.x} ${place.y})`);
-    group.innerHTML = `<circle r="7"></circle><text x="11" y="4">${place.name}</text>`;
+    group.innerHTML = `<circle r="7"></circle>${place.type === "Capital City" ? '<path d="M0 -5 L1.5 -1.5 L5 -1.5 L2.5 1 L3.5 5 L0 3 L-3.5 5 L-2.5 1 L-5 -1.5 L-1.5 -1.5 Z" fill="#45351c" pointer-events="none"></path>' : ""}<text x="11" y="4">${place.name}</text>`;
     group.addEventListener("click", () => {
-      detailContent.innerHTML = `<p class="panel-kicker">${place.type || "LANDMARK"}</p><h2>${place.name}</h2><p>Entry awaiting public-facing description.</p>`;
+      detailContent.innerHTML = `<p class="panel-kicker">${place.type || "LANDMARK"}</p><h2>${place.name}</h2><p>${place.type === "Capital City" ? "Capital of the central kingdom." : "Entry awaiting public-facing description."}</p>`;
     });
     layer.appendChild(group);
   });
@@ -230,8 +230,17 @@ settlements.forEach(name => {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = name;
-  button.title = "Settlement position not yet confirmed on the map";
+  const place = landmarks.find(p => p.name === name);
+  button.title = place ? "Locate on map" : "Settlement position not yet confirmed on the map";
   button.addEventListener("click", () => {
+    if (place) {
+      scale = 2.5;
+      offsetX = viewport.clientWidth / 2 - place.x / 938 * mapWorld.offsetWidth * scale;
+      offsetY = viewport.clientHeight / 2 - place.y / 931 * mapWorld.offsetHeight * scale;
+      renderTransform();
+      detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p><h2>${place.name}</h2><p>Capital of the central kingdom.</p>`;
+      return;
+    }
     detailContent.innerHTML = `<p class="panel-kicker">SETTLEMENT REGISTER</p><h2>${name}</h2><p>This settlement is in the world register. Its map position and political affiliation have not yet been assigned in this draft.</p>`;
   });
   settlementList.appendChild(button);
