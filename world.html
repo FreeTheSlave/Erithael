@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The World of Erithael — Political Map</title>
+  <link rel="stylesheet" href="css/world.css">
+</head>
+<body>
+  <main class="world-page">
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow">THE WORLD OF ERITHAEL</p>
+        <h1>The Known World</h1>
+        <p class="intro">A geographical and political atlas of the known lands.</p>
+      </div>
+      <a class="back-link" href="index.html">← Return to Atlas</a>
+    </header>
+
+    <section class="map-layout" aria-label="Interactive world map">
+      <div class="map-column">
+        <div class="map-toolbar">
+          <div class="map-key">
+            <span><i class="key-swatch kingdom"></i> Kingdom</span>
+            <span><i class="key-swatch free-city"></i> Free City</span>
+            <span><i class="key-swatch landmark"></i> Landmark</span>
+          </div>
+          <div class="map-controls">
+            <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            <button id="resetMap" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="map-viewport" id="mapViewport">
+          <div class="map-world" id="mapWorld">
+            <svg id="worldMap" viewBox="0 0 938 931" role="img" aria-label="Map of Erithael with draft kingdom and free-city territories">
+              <image href="assets/erithael-world-map.webp" x="0" y="0" width="938" height="931" preserveAspectRatio="none"></image>
+
+              <!--
+                DRAFT TERRITORY POLYGONS.
+                The red hand-drawn circles are treated as approximate territorial
+                extents. These paths deliberately bend toward visible ridgelines,
+                rivers, coastlines, and terrain transitions.
+                Territory colours are temporary and can be changed later.
+              -->
+
+              <g class="political-overlays" id="politicalOverlays">
+                <path class="territory kingdom" data-id="kingdom-northeast"
+                  d="M 558,373
+                     C 586,367 614,365 645,367
+                     L 690,365 725,369 760,367 794,372
+                     L 826,381 849,402 850,426
+                     L 838,447 815,456 792,463
+                     C 782,482 778,500 762,512
+                     C 746,526 725,535 704,538
+                     C 683,537 666,527 648,514
+                     L 625,503 603,487 585,470
+                     C 568,455 557,436 552,416
+                     C 548,400 550,385 558,373 Z">
+                  <title>Kingdom territory — northeastern region (working label)</title>
+                </path>
+
+                <path class="territory kingdom" data-id="kingdom-west-central"
+                  d="M 356,548
+                     C 378,540 404,541 425,546
+                     L 450,550 472,563
+                     C 482,579 488,594 492,611
+                     L 491,630 480,648
+                     C 459,657 435,659 413,654
+                     L 391,646 372,632 357,613
+                     C 349,595 348,574 356,548 Z">
+                  <title>Kingdom territory — west-central region (working label)</title>
+                </path>
+
+                <path class="territory kingdom" data-id="kingdom-central"
+                  d="M 519,579
+                     C 543,574 568,578 590,583
+                     L 621,588 648,598
+                     L 654,616 650,638
+                     C 633,651 610,657 586,657
+                     L 559,652 537,642
+                     C 524,629 518,612 518,595 Z">
+                  <title>Kingdom territory — central region (working label)</title>
+                </path>
+
+                <path class="territory kingdom" data-id="kingdom-southeast"
+                  d="M 520,682
+                     C 550,672 579,674 608,679
+                     L 641,683 674,685 704,696
+                     L 724,714 727,737
+                     C 721,755 709,771 693,784
+                     L 670,794 641,799 611,793
+                     L 584,785 559,774 540,758
+                     C 526,740 519,719 517,700 Z">
+                  <title>Kingdom territory — southeastern region (working label)</title>
+                </path>
+
+                <path class="territory kingdom" data-id="kingdom-southwest"
+                  d="M 300,756
+                     C 326,744 354,743 380,746
+                     L 409,751 437,757 464,769
+                     L 489,788 507,810 516,835
+                     L 513,860 501,884 483,907
+                     L 458,925 431,931 400,928
+                     L 372,917 349,902 329,882
+                     L 311,858 299,833 294,807
+                     C 292,787 294,770 300,756 Z">
+                  <title>Kingdom territory — southwestern region (working label)</title>
+                </path>
+
+                <!-- Four independent free-city territories, matching the blue marks. -->
+                <path class="territory free-city" data-id="free-city-northwest"
+                  d="M 360,401 C 369,392 385,391 399,397
+                     C 411,404 420,416 418,429
+                     C 414,442 402,451 388,451
+                     C 374,450 361,442 356,430
+                     C 352,419 353,409 360,401 Z">
+                  <title>Free City — northwestern interior (working label)</title>
+                </path>
+
+                <path class="territory free-city" data-id="free-city-west"
+                  d="M 216,557 C 225,548 239,548 250,554
+                     C 260,562 261,577 256,589
+                     C 250,601 237,609 225,604
+                     C 214,598 210,584 212,572
+                     C 212,566 213,561 216,557 Z">
+                  <title>Free City — western interior (working label)</title>
+                </path>
+
+                <path class="territory free-city" data-id="free-city-southwest"
+                  d="M 151,671 C 165,660 184,658 202,665
+                     L 224,676 238,691 235,711
+                     C 227,728 211,741 192,743
+                     C 174,741 158,731 148,716
+                     C 141,701 142,684 151,671 Z">
+                  <title>Free City — southwestern highlands (working label)</title>
+                </path>
+
+                <path class="territory free-city" data-id="free-city-east"
+                  d="M 800,666 C 814,657 832,658 846,666
+                     C 859,675 866,688 863,701
+                     C 858,715 844,724 829,724
+                     C 814,723 801,714 797,701
+                     C 794,688 795,675 800,666 Z">
+                  <title>Free City — eastern interior (working label)</title>
+                </path>
+              </g>
+
+              <!-- Landmark layer is intentionally separate and appears at regional zoom.
+                   Add confirmed map coordinates to data/landmarks in world.js. -->
+              <g id="landmarkLayer" class="landmark-layer"></g>
+            </svg>
+          </div>
+        </div>
+        <div class="map-footer">
+          <span id="zoomReadout">World view · 100%</span>
+          <span id="mapHint">Select a highlighted territory for information. Scroll or use + / − to zoom.</span>
+        </div>
+      </div>
+
+      <aside class="information-panel" aria-live="polite">
+        <div class="panel-topline">ATLAS ENTRY</div>
+        <div id="detailContent">
+          <p class="panel-kicker">THE POLITICAL LANDSCAPE</p>
+          <h2>Erithael</h2>
+          <p>Select one of the highlighted territories to inspect its entry.</p>
+          <div class="panel-note">
+            <strong>Map status</strong>
+            <p>Territorial outlines are an initial draft based on the marked regions. They follow visible geographical features where possible and are not yet final borders.</p>
+          </div>
+        </div>
+        <div class="panel-divider"></div>
+        <div class="settlement-index">
+          <p class="panel-kicker">SETTLEMENT REGISTER</p>
+          <p class="index-note">Known settlements awaiting confirmed map positions:</p>
+          <div id="settlementList" class="settlement-list"></div>
+        </div>
+      </aside>
+    </section>
+    <footer class="page-footer">THE WORLD OF ERITHAEL <span>·</span> POLITICAL ATLAS</footer>
+  </main>
+  <script src="js/world.js"></script>
+</body>
+</html>

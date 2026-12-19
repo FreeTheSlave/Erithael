@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:wght@400;600&display=swap');
+
+:root {
+  --ink: #28231b;
+  --muted: #766b58;
+  --paper: #e9dfc9;
+  --paper-light: #f4eddd;
+  --line: #a99a7c;
+  --gold: #9a783e;
+  --shadow: rgba(22, 18, 12, .22);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #d4c7aa;
+  font-family: "Crimson Text", Georgia, serif;
+}
+.world-page {
+  width: min(1600px, 96vw);
+  margin: 24px auto;
+  padding: clamp(14px, 2vw, 30px);
+  background: var(--paper);
+  border: 1px solid #8d7d5e;
+  box-shadow: 0 12px 40px var(--shadow);
+}
+.page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 6px 20px;
+  border-bottom: 2px solid var(--gold);
+}
+.eyebrow, .panel-topline, .panel-kicker, .page-footer {
+  font-family: Cinzel, Georgia, serif;
+  letter-spacing: .14em;
+}
+.eyebrow { margin: 0 0 5px; color: #79623b; font-size: 11px; }
+h1, h2 { font-family: Cinzel, Georgia, serif; font-weight: 500; }
+h1 { margin: 0; font-size: clamp(26px, 3vw, 42px); }
+.intro { margin: 5px 0 0; color: var(--muted); font-size: 18px; }
+.back-link { color: #594727; text-decoration: none; font-size: 16px; white-space: nowrap; }
+.back-link:hover { text-decoration: underline; }
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+  padding-top: 18px;
+}
+.map-column { min-width: 0; }
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  background: #d8ccb2;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.map-key, .map-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.map-key span { display: inline-flex; align-items: center; gap: 6px; color: #4b4130; font-size: 14px; }
+.key-swatch { display: inline-block; width: 17px; height: 12px; border: 1px solid #534631; }
+.key-swatch.kingdom { background: rgba(155, 74, 50, .42); }
+.key-swatch.free-city { background: rgba(54, 112, 139, .48); border-radius: 50%; }
+.key-swatch.landmark { width: 9px; height: 9px; background: #f8e6a8; border-radius: 50%; }
+.map-controls button {
+  min-width: 34px; padding: 5px 9px; color: #342b1c; background: #eee5d2;
+  border: 1px solid #9b8968; cursor: pointer; font: 16px Cinzel, Georgia, serif;
+}
+.map-controls button:hover { background: #fff8e8; }
+.map-viewport {
+  position: relative; overflow: hidden; width: 100%;
+  height: min(76vh, 900px); min-height: 420px;
+  background: #173b4c; border: 1px solid var(--line);
+  cursor: grab; touch-action: none;
+}
+.map-viewport.dragging { cursor: grabbing; }
+.map-world {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  transform-origin: 0 0; will-change: transform;
+}
+.map-world svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.territory {
+  stroke-width: 2.2; vector-effect: non-scaling-stroke;
+  cursor: pointer; transition: opacity .25s ease, fill-opacity .2s ease, stroke-width .2s ease;
+}
+.territory.kingdom {
+  fill: #a44d38; fill-opacity: .23; stroke: #743b2d; stroke-dasharray: 7 4;
+}
+.territory.free-city {
+  fill: #397f9d; fill-opacity: .38; stroke: #174e68; stroke-dasharray: 4 3;
+}
+.territory:hover, .territory.selected { fill-opacity: .52; stroke-width: 3.5; }
+.political-overlays { transition: opacity .35s ease; }
+.map-world.regional .political-overlays { opacity: 0; pointer-events: none; }
+.landmark-layer { opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.map-world.regional .landmark-layer { opacity: 1; pointer-events: auto; }
+.landmark-pin { cursor: pointer; }
+.landmark-pin circle { fill: #f7e7b7; stroke: #45351c; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.landmark-pin text {
+  font: 600 12px Cinzel, Georgia, serif; fill: #fff5d9;
+  paint-order: stroke; stroke: #2b261d; stroke-width: 3px; stroke-linejoin: round;
+}
+.map-footer {
+  display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px;
+  color: #51452f; background: #ded2b9; border: 1px solid var(--line); border-top: 0;
+  font-size: 14px;
+}
+.information-panel {
+  align-self: start; padding: 17px 18px; min-height: 520px;
+  background: var(--paper-light); border: 1px solid var(--line);
+  box-shadow: 2px 3px 8px rgba(40, 30, 15, .1);
+}
+.panel-topline { padding-bottom: 9px; color: #81663a; font-size: 10px; border-bottom: 1px solid #c5b796; }
+.panel-kicker { margin: 17px 0 5px; color: #866b3d; font-size: 10px; }
+.information-panel h2 { margin: 5px 0 8px; font-size: 23px; }
+.information-panel p { font-size: 16px; line-height: 1.4; }
+.panel-note { margin-top: 22px; padding: 12px; background: #e9dfc9; border-left: 3px solid #9a783e; }
+.panel-note strong { font-family: Cinzel, Georgia, serif; font-size: 12px; }
+.panel-note p { margin: 5px 0 0; font-size: 14px; }
+.panel-divider { margin: 20px 0; border-top: 1px solid #c5b796; }
+.index-note { margin: 4px 0 9px; color: var(--muted); font-size: 14px !important; }
+.settlement-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
+.settlement-list button {
+  padding: 3px 0; text-align: left; color: #51452f; background: transparent;
+  border: 0; border-bottom: 1px dotted #b6a787; cursor: default;
+  font: 15px "Crimson Text", Georgia, serif;
+}
+.page-footer { margin-top: 20px; padding-top: 12px; text-align: center; color: #79623b; border-top: 1px solid var(--line); font-size: 10px; }
+.page-footer span { padding: 0 8px; }
+@media (max-width: 950px) {
+  .map-layout { grid-template-columns: 1fr; }
+  .information-panel { min-height: 0; }
+  .map-viewport { height: 68vh; }
+}
+@media (max-width: 600px) {
+  .page-heading { align-items: start; flex-direction: column; }
+  .map-toolbar { align-items: start; flex-direction: column; }
+  .map-footer { flex-direction: column; }
+  .map-viewport { min-height: 350px; }
+}
