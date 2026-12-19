@@ -16,3 +16,33 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* THE WORLD — External Navigation Link */
+
+.world-nav-link {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0 1px;
+  color: #9eabc8;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.world-nav-link:hover {
+  color: var(--gold);
+}
+
+.world-nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--gold);
+  content: "";
+}
