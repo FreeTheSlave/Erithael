@@ -195,20 +195,20 @@ const landmarks = [
     "type": "Settlement"
   },
   {
-    "name": "Carimath",
+    "name": "Caranath",
     "x": 767.39,
     "y": 566.21,
     "type": "Town"
   },
   {
-    "name": "Calithwyn",
+    "name": "Culthyrus",
     "x": 217.21,
     "y": 716.9,
     "type": "Settlement"
   }
 ];
 
-const settlements = landmarks.map(place => place.name);
+const settlements = landmarks.map(place => place.name).sort((a,b) => a.localeCompare(b));
 
 const viewport = document.getElementById("mapViewport");
 const mapWorld = document.getElementById("mapWorld");
@@ -339,6 +339,8 @@ function renderLandmarks() {
 renderLandmarks();
 
 const settlementList = document.getElementById("settlementList");
+const indexNote = document.querySelector(".settlement-index .index-note");
+if (indexNote) indexNote.textContent = `${settlements.length} mapped settlements. Select a name to locate it on the map.`;
 settlements.forEach(name => {
   const button = document.createElement("button");
   button.type = "button";
