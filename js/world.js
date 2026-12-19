@@ -9,7 +9,7 @@ const territoryData = {
     name: "Northeastern Kingdom",
     type: "Kingdom",
     status: "Working label",
-    description: "A kingdom occupying the northeastern region marked on the reference map. Its draft boundaries use the northern mountain chain, the eastern coast, and the southern terrain and river transitions as natural limits.",
+    description: "A northeastern realm whose provisional frontier follows the northern mountain crest, the western mountain spur, the eastern coast, and the southern woodland and river transition.",
     capital: "Not yet established",
     ruler: "Not yet established",
     notes: "Name, capital, ruler, settlements, and political details await confirmation."
@@ -18,7 +18,7 @@ const territoryData = {
     name: "West-Central Kingdom",
     type: "Kingdom",
     status: "Working label",
-    description: "A compact inland kingdom centred on the west-central region marked on the reference map. The outline is drawn around the local valley and nearby mountain features.",
+    description: "A west-central inland realm whose provisional borders skirt the northern foothills, follow the western mountain front, and turn along the local stream and woodland margin.",
     capital: "Not yet established",
     ruler: "Not yet established",
     notes: "Name, capital, ruler, settlements, and political details await confirmation."
@@ -27,7 +27,7 @@ const territoryData = {
     name: "Central Kingdom",
     type: "Kingdom",
     status: "Working label",
-    description: "A central territory following the surrounding ridges and the visible transition between open country and wooded terrain.",
+    description: "A small central river-valley realm. Its provisional limits follow stream branches and low ridges, with unclaimed ground left between neighbouring territories.",
     capital: "Not yet established",
     ruler: "Not yet established",
     notes: "Name, capital, ruler, settlements, and political details await confirmation."
@@ -36,7 +36,7 @@ const territoryData = {
     name: "Southeastern Kingdom",
     type: "Kingdom",
     status: "Working label",
-    description: "A kingdom in the southeastern interior. Its draft extent is constrained by the mountain barrier to the south and west and by the river and forest country to the east.",
+    description: "A southeastern realm whose northern frontier follows the forest edge, whose eastern frontier follows river bends and woodland, and whose southern and southwestern limits follow the long mountain wall.",
     capital: "Not yet established",
     ruler: "Not yet established",
     notes: "Name, capital, ruler, settlements, and political details await confirmation."
@@ -45,7 +45,7 @@ const territoryData = {
     name: "Southwestern Kingdom",
     type: "Kingdom",
     status: "Working label",
-    description: "A southern kingdom occupying the marked southwestern region. The draft boundary follows the coastal edge and the surrounding mountain and forest transitions.",
+    description: "A southwestern realm whose northwest frontier follows the mountain-front foothills, whose northeast edge respects the great river and mountain barrier, and whose southern edge follows the coast.",
     capital: "Not yet established",
     ruler: "Not yet established",
     notes: "Name, capital, ruler, settlements, and political details await confirmation."
@@ -131,7 +131,8 @@ function zoomAt(nextScale, clientX, clientY) {
   const py = clientY - rect.top;
   const worldX = (px - offsetX) / scale;
   const worldY = (py - offsetY) / scale;
-  scale = Math.max(1, Math.min(5, nextScale));  
+  scale = Math.max(1, Math.min(5, nextScale));
+  offsetX = px - worldX * scale;
   offsetY = py - worldY * scale;
   renderTransform();
 }
