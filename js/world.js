@@ -108,7 +108,7 @@ const landmarks = [
     "name": "Athmyr",
     "x": 657.65,
     "y": 431.18,
-    "type": "Settlement"
+    "type": "Village"
   },
   {
     "name": "Ront",
@@ -126,7 +126,7 @@ const landmarks = [
     "name": "Everlight",
     "x": 473.51,
     "y": 593.81,
-    "type": "Settlement"
+    "type": "Village"
   },
   {
     "name": "Garn's Hill",
@@ -138,7 +138,7 @@ const landmarks = [
     "name": "Greylake",
     "x": 638.86,
     "y": 608.73,
-    "type": "Settlement"
+    "type": "Village"
   },
   {
     "name": "Deephaven",
@@ -162,7 +162,7 @@ const landmarks = [
     "name": "Whitegrove",
     "x": 544.16,
     "y": 704.22,
-    "type": "Settlement"
+    "type": "Village"
   },
   {
     "name": "Derithel",
@@ -320,8 +320,20 @@ document.querySelectorAll(".territory").forEach(path => {
   path.setAttribute("role", "button");
 });
 
+const additionalSettlementLore = {
+  "Athmyr": "<p><em>The Village of the Northern Wood</em></p><div class=\"panel-note\"><strong>Ruler</strong><p>Lord Yidger Woodheart</p><strong>Population</strong><p>Not recorded</p><strong>Demographics</strong><p>Human 90% · Dwarf 1% · Half-Elven 5% · Halfling 4%</p><strong>Populace Traits</strong><p>Hardy, willful, dedicated, collaborative, respectful, biocentric (respectful of nature)</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorer: No<br>Weaponsmith: No<br>Horse breeder: No<br>Dog breeder: Yes<br>Magic shop: No<br>Sages: 1<br>Library: No<br>Inn quality: Common</p></div>",
+  "Atrical": "<p><em>The City of Scholars</em></p><div class=\"panel-note\"><strong>Ruler</strong><p>Council of Grand Mages</p><strong>Population</strong><p>11,594</p><strong>Demographics</strong><p>Not recorded</p><strong>Populace Traits</strong><p>Studious, intelligent, understanding, wise, curious</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorer: No<br>Weaponsmith: No<br>Horse breeder: No<br>Dog breeder: No<br>Magic shop: Yes<br>Sages: 5<br>Library: Three grand libraries<br>Inn quality: Good</p></div>",
+  "Aurilon": "<p><em>The Great City Between the Lakes</em></p><div class=\"panel-note\"><strong>Ruler</strong><p>Aydron Sablehart II</p><strong>Population</strong><p>26,500</p><strong>Demographics</strong><p>Human, elf, dwarf, gnome, halfling, half-orc; percentages not recorded</p><strong>Populace Traits</strong><p>Diverse, divisive, unique</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorer: Yes<br>Horse breeder: Yes<br>Dog breeder: Yes<br>Magic shop: Yes<br>Library: Grand<br>Inn quality: Excellent</p></div>",
+  "Deephaven": "<div class=\"panel-note\"><strong>Ruler</strong><p>Lord Calvus Seaglass</p><strong>Population</strong><p>Approximately 7,400; 700 enslaved people recorded</p><strong>Demographics</strong><p>Human 80% · Dwarf 12% · Gnome 5% · Halfling 3%</p><strong>Populace Traits</strong><p>Traditional, cunning, proud, indulgent, procedural</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorer: Yes<br>Weaponsmith: Simple weapons; one master smith specializes in aquatic-themed weapons<br>Horse breeder: No<br>Dog breeder: No<br>Magic shop: Yes<br>Sages: 2<br>Library: Moderately sized<br>Inn quality: Average</p></div>",
+  "Everlight": "<p><em>The Village of the Sun</em></p><div class=\"panel-note\"><strong>Ruler</strong><p>Goblin occupation; former ruler recorded as Undric Mour</p><strong>Population</strong><p>381 before occupation; 41% survived</p><strong>Demographics</strong><p>Before occupation: Human 95% · Dwarf 3% · Halfling 2%</p><strong>Populace Traits</strong><p>Before occupation: Kind, suspicious of the Anvil of the Stars, lawful</p></div><div class=\"panel-note\"><strong>Goods &amp; Services (before occupation; current availability unknown)</strong><p>Armorer: No<br>Weaponsmith: Yes, Gorend (dwarf)<br>Horse breeder: No<br>Dog breeder: No<br>Magic shop: No<br>Library: Private, Arc Mage<br>Inn quality: Good</p></div>",
+  "Greylake": "<p><em>The Village of Mist</em></p><div class=\"panel-note\"><strong>Ruler</strong><p>Morn Hallowmend</p><strong>Population</strong><p>765</p><strong>Demographics</strong><p>Human 85% · Dwarf 5% · Half-Elven 1% · Halfling 9%</p><strong>Populace Traits</strong><p>Somber, glum, bleak, wary</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorer: No<br>Weaponsmith: Yes<br>Horse breeder: No<br>Dog breeder: No<br>Magic shop: Yes<br>Sages: 1<br>Library: No<br>Inn quality: Poor</p></div>",
+  "Paravel": "<p><em>The City of the Stars</em></p><div class=\"panel-note\"><strong>Ruler</strong><p>Sol Starstream</p><strong>Population</strong><p>16,324</p><strong>Demographics</strong><p>Human 65% · Dwarf 20% · Gnome 13% · Half-Elf 2%</p><strong>Populace Traits</strong><p>Not recorded</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorer: Yes<br>Weaponsmith: Yes<br>Horse breeder: Yes<br>Dog breeder: Yes<br>Magic shop: Yes, gnome illusionist<br>Library: Great<br>Inn quality: Great</p></div>",
+  "Whitegrove": "<p><em>The Village of Fallen Petals</em></p><div class=\"panel-note\"><strong>Ruler</strong><p>Not recorded</p><strong>Population</strong><p>Not recorded</p><strong>Demographics</strong><p>Human 85% · Dwarf 5% · Half-Elven 1% · Halfling 9%</p><strong>Populace Traits</strong><p>Not recorded</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorer: Yes, Ilveth (elf)<br>Weaponsmith: No<br>Inn: The Slumbering Huntsman<br>Bathhouse: 2 sp per bath, 3 sp for laundry<br>Local specialty: Palepetal Mead</p></div>",
+  "Wulden": "<p><em>The Guardian Village</em></p><div class=\"panel-note\"><strong>Ruler</strong><p>Lord Traglic Kyne</p><strong>Population</strong><p>960</p><strong>Demographics</strong><p>Human 55% · Dwarf 30% · Half-Orc 10% · Elf 4% · Halfling 1%</p><strong>Populace Traits</strong><p>Calm, feigned peace, sense of paranoia</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorer: Yes<br>Weaponsmith: Yes<br>Horse breeder: Yes<br>Dog breeder: Yes<br>Magic shop: No<br>Sages: 1<br>Library: Personal for nobility<br>Inn quality: Moderate</p></div>"
+};
+
 function settlementLore(place) {
-  return place.name === "Garn\u0027s Hill" ? "<div class=\"panel-note\"><strong>Ruler</strong><p>Lady Hilda Hillguard</p><strong>Population</strong><p>Approximately 3,790</p><strong>Demographics</strong><p>Human 80% · Dwarf 12% · Gnome 5% · Halfling 3%</p><strong>Populace Traits</strong><p>Stalwart, arrogant, tense</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorers: Multiple<br>Weaponsmith: Yes<br>Horse breeder: Yes<br>Dog breeder: No<br>Magic shop: No<br>Sages: 1<br>Apothecary: Large, herbalist focus<br>Library: Small, public<br>Inn quality: Good</p></div>" : "";
+  return place.name === "Garn\u0027s Hill" ? "<div class=\"panel-note\"><strong>Ruler</strong><p>Lady Hilda Hillguard</p><strong>Population</strong><p>Approximately 3,790</p><strong>Demographics</strong><p>Human 80% · Dwarf 12% · Gnome 5% · Halfling 3%</p><strong>Populace Traits</strong><p>Stalwart, arrogant, tense</p></div><div class=\"panel-note\"><strong>Goods &amp; Services</strong><p>Armorers: Multiple<br>Weaponsmith: Yes<br>Horse breeder: Yes<br>Dog breeder: No<br>Magic shop: No<br>Sages: 1<br>Apothecary: Large, herbalist focus<br>Library: Small, public<br>Inn quality: Good</p></div>" : (additionalSettlementLore[place.name] || "");
 }
 
 function renderLandmarks() {
