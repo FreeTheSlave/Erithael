@@ -131,7 +131,8 @@ function zoomAt(nextScale, clientX, clientY) {
   const py = clientY - rect.top;
   const worldX = (px - offsetX) / scale;
   const worldY = (py - offsetY) / scale;
-  scale = Math.max(1, Math.min(5, nextScale));  offsetY = py - worldY * scale;
+  scale = Math.max(1, Math.min(5, nextScale));  
+  offsetY = py - worldY * scale;
   renderTransform();
 }
 
