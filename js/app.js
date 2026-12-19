@@ -168,5 +168,7 @@
     }
   });
 
-  showView("map");
+  const initialView = location.hash.slice(1);
+  showView(["map","planes","magic","gods","sites"].includes(initialView) ? initialView : "map");
+  window.addEventListener("hashchange", () => { const view = location.hash.slice(1); if (["map","planes","magic","gods","sites"].includes(view)) showView(view); });
 })();
