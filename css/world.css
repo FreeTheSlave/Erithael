@@ -156,3 +156,36 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 42px); }
 
 /* Deephaven retains its own maritime color. */
 .territory.free-city[data-id="free-city-east"] { fill: #74c9ad; stroke: #398b75; }
+
+/* The geographical map is independent of the political and settlement layers. */
+.atlas-mode-bar {display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:7px 12px;background:#e2d6be;border:1px solid var(--line);border-bottom:0;}
+.atlas-mode-tabs {display:flex;gap:4px;}
+.atlas-mode-tabs button {font:600 13px Cinzel,Georgia,serif;cursor:pointer;padding:7px 12px;background:#f2e7d1;color:#51452f;border:1px solid #a9926f;}
+.atlas-mode-tabs button[aria-pressed="true"] {background:#59472e;color:#fff4da;border-color:#59472e;}
+.atlas-mode-tabs button:focus-visible,.geography-entry:focus-visible,.geography-filter select:focus-visible,#geographySearch:focus-visible {outline:2px solid #9a783e;outline-offset:2px;}
+.geography-filter {display:flex;align-items:center;gap:6px;color:#51452f;font-size:14px;}
+.geography-filter select,#geographySearch {padding:6px 8px;border:1px solid #b3a281;background:#fff9ea;color:#28231b;font:15px "Crimson Text",Georgia,serif;border-radius:0;}
+[hidden] {display:none !important;}
+.geography-layer {display:none;}
+.map-world.geography .political-overlays,.map-world.geography .landmark-layer {display:none;}
+.map-world.geography .geography-layer {display:block;}
+.geography-pin {cursor:pointer;outline:none;}
+.geography-pin .geo-hit {fill:transparent;pointer-events:all;}
+.geography-pin .geo-dot {fill:var(--geo-color);stroke:#fff1cd;stroke-width:1.7;vector-effect:non-scaling-stroke;}
+.geography-pin.approximate .geo-dot {fill:#f3e4bf;stroke:var(--geo-color);stroke-width:2;stroke-dasharray:2 1;}
+.geography-pin:hover .geo-dot,.geography-pin:focus .geo-dot,.geography-pin.selected .geo-dot {fill:#ffe5a3;stroke:#302414;stroke-width:2;}
+.geo-map-label {display:none;font:600 10px Cinzel,Georgia,serif;fill:#fff5d9;paint-order:stroke;stroke:#292219;stroke-width:2.8;stroke-linejoin:round;pointer-events:none;}
+.geography-pin:hover .geo-map-label,.geography-pin:focus .geo-map-label,.geography-pin.selected .geo-map-label {display:block;}
+.geo-marker-swatch,.geo-legend-dot {width:10px;height:10px;background:#9a783e;border:1px solid #fff1cd;border-radius:50%;display:inline-block;flex:none;}
+.geo-marker-swatch.approximate {background:#f3e4bf;border:1px dashed #725a35;}
+.geo-legend-dot {background:var(--geo-color);border:1px solid #51452f;}
+.geography-search-label {font-size:14px;color:#51452f;display:block;margin:6px 0 4px;}
+#geographySearch {display:block;width:100%;margin-bottom:8px;}
+.geography-list {max-height:420px;overflow-y:auto;padding-right:4px;scrollbar-color:#9a8766 #e9dfc9;}
+.geography-category {margin:12px 0;}
+.geography-category h3 {display:flex;align-items:center;gap:7px;font:600 12px Cinzel,Georgia,serif;color:#786139;margin:7px 0;}
+.geography-entry {display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;padding:5px 4px;color:#51452f;background:transparent;border:0;border-bottom:1px dotted #b6a787;cursor:pointer;text-align:left;font:15px "Crimson Text",Georgia,serif;}
+.geography-entry:hover,.geography-entry.selected {background:#e6d9b8;color:#382a16;}
+.geography-entry small {font-size:11px;color:#7a6543;white-space:nowrap;}
+.settlement-list button {cursor:pointer;}
+@media(max-width:600px){.atlas-mode-bar{align-items:flex-start;flex-direction:column}.geography-list{max-height:340px}}
