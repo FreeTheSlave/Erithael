@@ -1,90 +1,90 @@
 /*
   THE WORLD OF ERITHAEL — interactive political map
-  Territory outlines are first-pass interpretations of the red and blue marks.
-  Replace working labels and refine path geometry as the political map is confirmed.
+  Terrain-traced boundaries preserve the existing territory IDs.
+  Working geographic labels are not official kingdom names.
 */
 
 const territoryData = {
   "kingdom-northeast": {
-    name: "Northeastern Kingdom",
-    type: "Kingdom",
-    status: "Working label",
-    description: "A northeastern realm whose provisional frontier follows the northern mountain crest, the western mountain spur, the eastern coast, and the southern woodland and river transition.",
-    capital: "Not yet established",
-    ruler: "Not yet established",
-    notes: "Name, capital, ruler, settlements, and political details await confirmation."
+    "name": "Paravel Region",
+    "type": "Kingdom",
+    "status": "Working geographic name",
+    "description": "Paravel and Athmyr lie inside the mountain enclosure. The frontier follows the southern foothills, Silver Run, the woodland and Ridgebrook.",
+    "capital": "Not yet established",
+    "ruler": "Not yet established",
+    "notes": "Official kingdom name and public lore await confirmation."
   },
   "kingdom-west-central": {
-    name: "West-Central Kingdom",
-    type: "Kingdom",
-    status: "Working label",
-    description: "A west-central inland realm whose provisional borders skirt the northern foothills, follow the western mountain front, and turn along the local stream and woodland margin.",
-    capital: "Not yet established",
-    ruler: "Not yet established",
-    notes: "Name, capital, ruler, settlements, and political details await confirmation."
+    "name": "Atrical Region",
+    "type": "Kingdom",
+    "status": "Working geographic name",
+    "description": "Atrical and Everlight occupy the wooded valley and river country east of the mountain chain.",
+    "capital": "Not yet established",
+    "ruler": "Not yet established",
+    "notes": "Official kingdom name and public lore await confirmation."
   },
   "kingdom-central": {
-    name: "Central Kingdom",
-    type: "Kingdom",
-    status: "Working label",
-    description: "A small central river-valley realm. Its provisional limits follow stream branches and low ridges, with unclaimed ground left between neighbouring territories.",
-    capital: "Not yet established",
-    ruler: "Not yet established",
-    notes: "Name, capital, ruler, settlements, and political details await confirmation."
+    "name": "Garn's Hill and Greylake Region",
+    "type": "Kingdom",
+    "status": "Working geographic name",
+    "description": "Garn's Hill and Greylake sit in the same hill country, separated from neighbouring kingdoms by river and woodland frontiers.",
+    "capital": "Not yet established",
+    "ruler": "Not yet established",
+    "notes": "Official kingdom name and public lore await confirmation."
   },
   "kingdom-southeast": {
-    name: "Southeastern Kingdom",
-    type: "Kingdom",
-    status: "Working label",
-    description: "A southeastern realm whose northern frontier follows the forest edge, whose eastern frontier follows river bends and woodland, and whose southern and southwestern limits follow the long mountain wall.",
-    capital: "Not yet established",
-    ruler: "Not yet established",
-    notes: "Name, capital, ruler, settlements, and political details await confirmation."
+    "name": "Luminar Region",
+    "type": "Kingdom",
+    "status": "Working geographic name",
+    "description": "The mountain foothills enclose the southern basin; the northern and eastern frontiers follow river, woodland and hill-country transitions. Wulden also lies within this outline.",
+    "capital": "Not yet established",
+    "ruler": "Not yet established",
+    "notes": "Official kingdom name and public lore await confirmation."
   },
   "kingdom-southwest": {
-    name: "Southwestern Kingdom",
-    type: "Kingdom",
-    status: "Working label",
-    description: "A southwestern realm whose northwest frontier follows the mountain-front foothills, whose northeast edge respects the great river and mountain barrier, and whose southern edge follows the coast.",
-    capital: "Not yet established",
-    ruler: "Not yet established",
-    notes: "Name, capital, ruler, settlements, and political details await confirmation."
+    "name": "Aurilon Region",
+    "type": "Kingdom",
+    "status": "Working geographic name",
+    "description": "Aurilon and the surrounding settlements of Twinbridge, Kul Morut and Goldshore lie between the western river, mountain wall, snowy highlands and southern coastline.",
+    "capital": "Not yet established",
+    "ruler": "Not yet established",
+    "notes": "Official kingdom name and public lore await confirmation."
   },
   "free-city-northwest": {
-    name: "Northwestern Free City",
-    type: "Free City",
-    status: "Working label",
-    description: "An independent city and its immediate territory, marked in blue on the reference map.",
-    capital: "The city itself",
-    ruler: "Not yet established",
-    notes: "Official name and governing body await confirmation."
+    "name": "Velonar",
+    "type": "Free City",
+    "status": "Boundary draft",
+    "description": "Velonar is bounded by the mountain pass and the adjoining upland slopes.",
+    "capital": "Velonar",
+    "ruler": "Not yet established",
+    "notes": "Public lore and governing body await confirmation."
   },
   "free-city-west": {
-    name: "Western Free City",
-    type: "Free City",
-    status: "Working label",
-    description: "An independent city and its immediate territory, marked in blue on the reference map.",
-    capital: "The city itself",
-    ruler: "Not yet established",
-    notes: "Official name and governing body await confirmation."
+    "name": "Ront",
+    "type": "Free City",
+    "status": "Boundary draft",
+    "description": "Ront lies along the eastern lakeshore, between the swamp edge to the north and the tributary and woodland to the east. The swamp itself is excluded.",
+    "capital": "Ront",
+    "ruler": "Not yet established",
+    "notes": "Public lore and governing body await confirmation."
   },
   "free-city-southwest": {
-    name: "Southwestern Free City",
-    type: "Free City",
-    status: "Working label",
-    description: "An independent city and its immediate territory, marked in blue near the southwestern highlands.",
-    capital: "The city itself",
-    ruler: "Not yet established",
-    notes: "Official name and governing body await confirmation."
+    "name": "Southwestern Free City",
+    "type": "Free City",
+    "status": "Boundary draft",
+    "description": "The independent settlement occupies the enclosed green valley between the surrounding mountain slopes. Official name awaiting confirmation.",
+    "capital": "The settlement itself",
+    "ruler": "Not yet established",
+    "notes": "Public lore and governing body await confirmation."
   },
   "free-city-east": {
-    name: "Eastern Free City",
-    type: "Free City",
-    status: "Working label",
-    description: "An independent city and its immediate territory, marked in blue in the eastern interior.",
-    capital: "The city itself",
-    ruler: "Not yet established",
-    notes: "Official name and governing body await confirmation."
+    "name": "Deephaven",
+    "type": "Free City",
+    "status": "Boundary draft",
+    "description": "Deephaven’s jurisdiction occupies the coastal plain and nearby hills, bounded by the sea and local terrain.",
+    "capital": "Deephaven",
+    "ruler": "Not yet established",
+    "notes": "Public lore and governing body await confirmation."
   }
 };
 
