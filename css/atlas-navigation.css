@@ -1,22 +1,41 @@
-/* Common atlas navigation: same position, type and spacing on every page. */
+/* Shared parchment navigation, based on the original Known World bar. */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&display=swap');
+
 .atlas-navigation {
-  box-sizing: border-box; width: 100%; min-height: 50px;
-  display: flex; align-items: stretch; gap: clamp(16px, 2.2vw, 30px);
-  padding: 0 3.2vw; overflow-x: auto; scrollbar-width: thin;
-  background: #0b1123; border-bottom: 1px solid #38425a;
-  font-family: Inter, "Segoe UI", sans-serif; color: #9eabc8;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 14px 0;
+  margin: 0 0 18px;
+  border-bottom: 1px solid #aa9874;
+  background: #e9dfc9;
+  font-family: "Crimson Text", Georgia, serif;
 }
 .atlas-navigation a {
-  box-sizing: border-box; position: relative; flex: 0 0 auto;
-  display: flex; align-items: center; padding: 0 2px;
-  border-bottom: 2px solid transparent; text-decoration: none;
-  color: #9eabc8; font-size: 11px; font-weight: 500;
-  letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+  color: #594727;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
 }
-.atlas-navigation a:hover, .atlas-navigation a[aria-current="page"] {color: #d9b76d;}
-.atlas-navigation a[aria-current="page"] {border-bottom-color: #d9b76d;}
-.atlas-navigation a:focus-visible {outline: 2px solid #d9b76d; outline-offset: -3px;}
-@media (max-width: 560px) {
-  .atlas-navigation {padding: 0 16px; gap: 19px; min-height: 44px;}
-  .atlas-navigation a {font-size: 10px;}
+.atlas-navigation a:hover {
+  text-decoration: underline;
+}
+.atlas-navigation a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: #9a783e;
+  text-underline-offset: 4px;
+}
+.atlas-navigation a:focus-visible {
+  outline: 2px solid #9a783e;
+  outline-offset: 4px;
+}
+/* Keep the same parchment bar and content inset beneath the lore header. */
+.app-shell .atlas-navigation {
+  width: min(1600px, 96vw);
+  margin: 0 auto 18px;
+  padding-inline: clamp(14px, 2vw, 30px);
 }
