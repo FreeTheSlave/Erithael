@@ -40,11 +40,39 @@
     if (mobileSelection) mobileSelection.textContent = `${c.name} selected`;
   }
 
+  function renderPlanes(entry) {
+    const cards = (entry.sections || []).map(section => {
+      const kind = ["material", "astral", "thresholds", "poles", "elements", "dimensions"].includes(section.kind)
+        ? section.kind : "";
+      const terms = (section.terms || []).map(term => `<li>${escapeHTML(term)}</li>`).join("");
+      return `
+        <article class="plane-card plane-card--${kind}">
+          <h2>${escapeHTML(section.title)}</h2>
+          <p>${escapeHTML(section.body)}</p>
+          ${section.note ? `<p>${escapeHTML(section.note)}</p>` : ""}
+          ${terms ? `<ul class="plane-terms" aria-label="Related realms">${terms}</ul>` : ""}
+          ${section.starMap ? '<a class="planes-star-link" href="#map">Explore the Star Map <span aria-hidden="true">→</span></a>' : ""}
+        </article>`;
+    }).join("");
+    detail.innerHTML = `
+      <header class="planes-hero">
+        <p class="eyebrow">${escapeHTML(entry.subtitle)}</p>
+        <h1>${escapeHTML(entry.title)}</h1>
+        <p>${escapeHTML(entry.intro)}</p>
+      </header>
+      <div class="planes-grid">${cards}</div>`;
+    status.textContent = `${entry.title} archive`;
+  }
+
   function renderLore(key) {
     const entry = lore[key];
     if (!entry) {
       detail.innerHTML = `<p class="eyebrow">ARCHIVE ENTRY</p><h2>Not yet recorded</h2><p class="muted">This section has not been added to the atlas data yet.</p>`;
       status.textContent = "Archive entry unavailable";
+      return;
+    }
+    if (key === "planes") {
+      renderPlanes(entry);
       return;
     }
     const sections = (entry.sections || []).map(section => `
@@ -71,6 +99,7 @@
 
   function showView(view) {
     currentView = view;
+    document.body.dataset.atlasView = view;
     if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
     setActiveNav(view);
     const isMap = view === "map";
@@ -180,3 +209,4 @@
   showView(["map","planes","magic","gods","sites"].includes(initialView) ? initialView : "map");
   window.addEventListener("hashchange", () => { const view = location.hash.slice(1); if (["map","planes","magic","gods","sites"].includes(view)) showView(view); });
 })();
+

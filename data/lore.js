@@ -1,15 +1,47 @@
 // Lore records shown in the non-map sections of the atlas.
 window.ATLAS_LORE = {
   planes: {
-    title: "The Planes",
+    title: "The Planes of Existence",
     subtitle: "The structure of existence",
-    intro: "A record of the known planes, their relationships, and the boundaries that separate them.",
+    intro: "The known planes of Erithael, from the familiar material world to the stars, reflections, elemental realms, and forces beyond it.",
     sections: [
-      { title: "The Prime Material", body: "The Prime Material is divided into three known layers: the mortal human lands, the Underdark, and the demonic depth." },
-      { title: "Reflections and Thresholds", body: "The Feywild mirrors the world in silver. The Shadow Plane, Ethereal Plane, and Astral Plane form other routes and reflections beyond ordinary material existence." },
-      { title: "The Great Poles", body: "The Positive and Negative Planes stand as opposing cosmic principles. Their influence reaches into life, death, and the balance of existence." },
-      { title: "Elemental Realms", body: "The known elemental planes are Fire, Water, Earth, and Air. Each is a realm shaped by its defining element." },
-      { title: "Time and Space", body: "Time and Space are distinct planes or cosmic domains. They are not merely places, but fundamental dimensions through which existence is ordered." }
+      {
+        title: "Prime Material Plane",
+        kind: "material",
+        body: "The Prime Material Plane (PMP) is the familiar three-dimensional world. Unless influenced by magic, its physical laws are the same as those of our own world.",
+        note: "Three known layers comprise the Prime Material: the mortal lands, the Underdark, and the demonic depth.",
+        terms: ["Mortal lands", "Underdark", "Demonic Depth"]
+      },
+      {
+        title: "Astral Plane",
+        kind: "astral",
+        body: "The Astral Plane is space itself: the stars and the night sky. The constellations within it hold power and meaning.",
+        note: "Once thought to resemble deities, the constellations are now regarded as mystical figures in the heavens. Some people are believed to be blessed by a constellation, particularly when their birthmarks resemble all or part of its form.",
+        starMap: true
+      },
+      {
+        title: "Reflections and Thresholds",
+        kind: "thresholds",
+        body: "The Feywild mirrors the world in silver. The Shadow Plane and the Ethereal Plane are other routes and reflections beyond ordinary material existence.",
+        terms: ["Feywild", "Shadow Plane", "Ethereal Plane"]
+      },
+      {
+        title: "The Great Poles",
+        kind: "poles",
+        body: "The Positive Plane and the Negative Plane stand as opposing cosmic principles. Their influence reaches into life, death, and the balance of existence.",
+        terms: ["Positive Plane", "Negative Plane"]
+      },
+      {
+        title: "Elemental Realms",
+        kind: "elements",
+        body: "The four known elemental planes are Fire, Water, Earth, and Air. Each realm is shaped by its defining element.",
+        terms: ["Fire", "Water", "Earth", "Air"]
+      },
+      {
+        title: "Time and Space",
+        kind: "dimensions",
+        body: "Time and Space are recorded as fundamental cosmic domains through which existence is ordered."
+      }
     ],
     tags: ["Prime Material", "Underdark", "Demonic Depth", "Feywild", "Shadow", "Ethereal", "Astral", "Positive", "Negative", "Fire", "Water", "Earth", "Air", "Time", "Space"]
   },
@@ -48,3 +80,4 @@ window.ATLAS_LORE = {
     tags: ["Nexuses", "Sacred Places", "Planar Breaches", "Ancient Ruins"]
   }
 };
+

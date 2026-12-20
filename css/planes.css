@@ -1,0 +1,153 @@
+/* The Planes archive has its own astral atmosphere. All rules are scoped
+   to this view so the chart, world, magic, deities and sites remain as before. */
+body[data-atlas-view="planes"] .app-shell {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 25%, rgba(109, 74, 155, .36), transparent 42%),
+    radial-gradient(ellipse at 15% 45%, rgba(32, 91, 136, .34), transparent 46%),
+    radial-gradient(ellipse at 65% 95%, rgba(66, 44, 110, .25), transparent 48%),
+    linear-gradient(145deg, #070a1d 2%, #11162e 43%, #090d23 70%, #050814);
+}
+body[data-atlas-view="planes"] .app-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 17px 23px, rgba(228,239,255,.8) 0, rgba(228,239,255,.8) .65px, transparent 1.35px),
+    radial-gradient(circle at 79px 47px, rgba(183,205,255,.55) 0, rgba(183,205,255,.55) .7px, transparent 1.5px),
+    radial-gradient(circle at 37px 107px, rgba(228,239,255,.52) 0, rgba(228,239,255,.52) .55px, transparent 1.35px),
+    radial-gradient(circle at 132px 81px, rgba(201,181,252,.7) 0, rgba(201,181,252,.7) .85px, transparent 1.7px),
+    radial-gradient(circle at 63px 171px, rgba(255,226,173,.7) 0, rgba(255,226,173,.7) .8px, transparent 2px),
+    radial-gradient(circle at 210px 135px, rgba(237,247,255,.85) 0, rgba(237,247,255,.85) 1px, rgba(150,179,255,.25) 2px, transparent 4px),
+    radial-gradient(circle at 170px 55px, rgba(179,194,255,.75) 0, rgba(179,194,255,.75) .6px, transparent 1.35px),
+    radial-gradient(circle at 270px 223px, rgba(255,242,211,.75) 0, rgba(255,242,211,.75) .9px, rgba(255,225,166,.15) 2px, transparent 4px);
+  background-size: 149px 157px, 227px 181px, 187px 243px, 283px 257px,
+    337px 293px, 419px 373px, 311px 217px, 557px 461px;
+  background-position: 0 0, 30px 51px, 104px 12px, 17px 91px, 11px 32px,
+    41px 3px, 22px 54px, 65px 51px;
+}
+body[data-atlas-view="planes"] .main-layout {
+  max-width: 1280px;
+  padding-top: clamp(22px, 3.6vw, 48px);
+}
+body[data-atlas-view="planes"] .main-layout .detail-panel {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  align-self: start;
+}
+body[data-atlas-view="planes"] .panel-topline {
+  display: none;
+}
+body[data-atlas-view="planes"] #detailContent {
+  max-width: none;
+  padding: 0;
+}
+body[data-atlas-view="planes"] .planes-hero {
+  max-width: 780px;
+  margin: 0 auto clamp(25px, 3.8vw, 44px);
+  text-align: center;
+}
+body[data-atlas-view="planes"] .planes-hero .eyebrow {
+  font-size: 11px;
+  letter-spacing: .25em;
+}
+body[data-atlas-view="planes"] .planes-hero h1 {
+  font-size: clamp(32px, 4.8vw, 55px);
+  color: #f4f0ff;
+  line-height: 1.12;
+  text-shadow: 0 3px 30px rgba(156, 157, 255, .32);
+}
+body[data-atlas-view="planes"] .planes-hero > p:not(.eyebrow) {
+  max-width: 660px;
+  margin: 13px auto 0;
+  color: #c1cce7;
+  font-size: 15px;
+}
+body[data-atlas-view="planes"] .planes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+body[data-atlas-view="planes"] .plane-card {
+  --plane-accent: #b6bce7;
+  position: relative;
+  min-width: 0;
+  padding: clamp(18px, 2.6vw, 30px);
+  border: 1px solid rgba(181, 190, 230, .22);
+  border-top: 2px solid var(--plane-accent);
+  border-radius: 6px;
+  background: linear-gradient(145deg, rgba(22, 30, 57, .96), rgba(8, 13, 32, .88));
+  box-shadow: 0 9px 28px rgba(2, 5, 16, .28);
+}
+body[data-atlas-view="planes"] .plane-card--material {
+  --plane-accent: #d9b875;
+}
+body[data-atlas-view="planes"] .plane-card--astral {
+  --plane-accent: #bca5ff;
+  background: radial-gradient(ellipse at 92% 6%, rgba(81, 55, 123, .67), transparent 65%),
+    linear-gradient(145deg, rgba(23, 28, 57, .96), rgba(12, 17, 39, .93));
+}
+body[data-atlas-view="planes"] .plane-card--thresholds { --plane-accent: #a0bdd7; }
+body[data-atlas-view="planes"] .plane-card--poles { --plane-accent: #e5cede; }
+body[data-atlas-view="planes"] .plane-card--elements { --plane-accent: #9ec8b3; }
+body[data-atlas-view="planes"] .plane-card--dimensions { --plane-accent: #b9a4dd; }
+body[data-atlas-view="planes"] .plane-card h2 {
+  color: #f2f1ff;
+  margin: 0 0 12px;
+  font-size: clamp(23px, 2.5vw, 29px) !important;
+  line-height: 1.2 !important;
+}
+body[data-atlas-view="planes"] .plane-card p {
+  color: #c9d3ed;
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0 0 13px;
+}
+body[data-atlas-view="planes"] .plane-card p:last-child {
+  margin-bottom: 0;
+}
+body[data-atlas-view="planes"] .plane-terms {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+body[data-atlas-view="planes"] .plane-terms li {
+  color: var(--plane-accent);
+  padding: 6px 9px;
+  border: 1px solid rgba(186, 194, 231, .25);
+  border-radius: 3px;
+  background: rgba(5, 9, 26, .42);
+  font-size: 12px;
+}
+body[data-atlas-view="planes"] .planes-star-link {
+  color: #e2d3ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+body[data-atlas-view="planes"] .planes-star-link:hover {
+  color: #fff;
+}
+body[data-atlas-view="planes"] .planes-star-link:focus-visible {
+  outline: 2px solid #d9b76d;
+  outline-offset: 5px;
+}
+@media (max-width: 690px) {
+  body[data-atlas-view="planes"] .planes-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  body[data-atlas-view="planes"] .planes-hero { text-align: left; }
+  body[data-atlas-view="planes"] .planes-hero > p:not(.eyebrow) { margin-left: 0; }
+}
