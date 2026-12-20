@@ -48,7 +48,7 @@
       return `
         <article class="plane-card plane-card--${kind}">
           <h2>${escapeHTML(section.title)}</h2>
-          <p>${escapeHTML(section.body)}</p>
+          ${section.body ? `<p>${escapeHTML(section.body)}</p>` : ""}
           ${section.note ? `<p>${escapeHTML(section.note)}</p>` : ""}
           ${terms ? `<ul class="plane-terms" aria-label="Related realms">${terms}</ul>` : ""}
           ${section.starMap ? '<a class="planes-star-link" href="#map">Explore the Star Map <span aria-hidden="true">→</span></a>' : ""}
@@ -56,9 +56,9 @@
     }).join("");
     detail.innerHTML = `
       <header class="planes-hero">
-        <p class="eyebrow">${escapeHTML(entry.subtitle)}</p>
+        ${entry.subtitle ? `<p class="eyebrow">${escapeHTML(entry.subtitle)}</p>` : ""}
         <h1>${escapeHTML(entry.title)}</h1>
-        <p>${escapeHTML(entry.intro)}</p>
+        ${entry.intro ? `<p>${escapeHTML(entry.intro)}</p>` : ""}
       </header>
       <div class="planes-grid">${cards}</div>`;
     status.textContent = `${entry.title} archive`;
