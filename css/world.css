@@ -172,13 +172,13 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 42px); }
 
 .geography-region {cursor:pointer;outline:none;}
 .geography-region .geo-area {fill:transparent;stroke:transparent;stroke-width:1.15;vector-effect:non-scaling-stroke;pointer-events:fill;transition:fill-opacity 120ms,stroke 120ms;}
-.geography-region .geo-line-hit {fill:none;stroke:transparent;stroke-width:9;vector-effect:non-scaling-stroke;pointer-events:stroke;}
-.geography-region .geo-line {fill:none;stroke:transparent;stroke-width:3.2;vector-effect:non-scaling-stroke;pointer-events:none;stroke-linecap:round;stroke-linejoin:round;}
-.geography-region:hover .geo-area,.geography-region:focus-visible .geo-area,.geography-region.selected .geo-area {fill:var(--geo-color);fill-opacity:.25;stroke:#f7e5b6;stroke-opacity:.95;stroke-linejoin:round;}
+.geography-region .geo-line-hit {fill:none;stroke:transparent;stroke-width:7;vector-effect:non-scaling-stroke;pointer-events:stroke;}
+.geography-region .geo-line {fill:none;stroke:transparent;stroke-width:2.4;vector-effect:non-scaling-stroke;pointer-events:none;stroke-linecap:round;stroke-linejoin:round;}
+.geography-region:hover .geo-area,.geography-region.under-waterway .geo-area,.geography-region:focus-visible .geo-area,.geography-region.selected .geo-area {fill:var(--geo-color);fill-opacity:.25;stroke:#f7e5b6;stroke-opacity:.95;stroke-linejoin:round;}
 .geography-region:hover .geo-line,.geography-region:focus-visible .geo-line,.geography-region.selected .geo-line {stroke:#f7e5b6;stroke-opacity:.9;}
-.geography-region.approximate:hover .geo-area,.geography-region.approximate.selected .geo-area {stroke-dasharray:4 3;}
+/* Cartographic contours remain continuous even where a named extent is approximate. */
 .geography-region.selected .geo-area {fill-opacity:.13;stroke-opacity:.7;}
-.geography-region.selected:hover .geo-area {fill-opacity:.28;stroke-opacity:1;}
+.geography-region.selected:hover .geo-area,.geography-region.selected.under-waterway .geo-area {fill-opacity:.28;stroke-opacity:1;}
 .map-viewport.dragging .geography-region {cursor:grabbing;}
 .map-viewport.dragging .geography-region:not(.selected) .geo-area {fill:transparent;stroke:transparent;}
 .map-viewport.dragging .geography-region:not(.selected) .geo-line {stroke:transparent;}
@@ -196,3 +196,4 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 42px); }
 .geography-entry small {font-size:11px;color:#7a6543;white-space:nowrap;}
 .settlement-list button {cursor:pointer;}
 @media(max-width:600px){.atlas-mode-bar{align-items:flex-start;flex-direction:column}.geography-list{max-height:340px}}
+
