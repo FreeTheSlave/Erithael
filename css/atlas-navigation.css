@@ -1,4 +1,4 @@
-/* Shared parchment navigation, based on the original Known World bar. */
+/* Shared atlas navigation: consistent order and spacing, with page-specific colors. */
 @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&display=swap');
 
 .atlas-navigation {
@@ -33,9 +33,42 @@
   outline: 2px solid #9a783e;
   outline-offset: 4px;
 }
-/* Keep the same parchment bar and content inset beneath the lore header. */
+/* The celestial archives use their own background, not a floating parchment strip. */
 .app-shell .atlas-navigation {
-  width: min(1600px, 96vw);
-  margin: 0 auto 18px;
-  padding-inline: clamp(14px, 2vw, 30px);
+  width: 100%;
+  margin: 0;
+  padding: 14px 3.2vw;
+  background: transparent;
+  border-bottom-color: var(--line, rgba(154, 177, 224, .16));
+}
+.app-shell .atlas-navigation a {
+  color: #adb9d3;
+}
+.app-shell .atlas-navigation a:hover,
+.app-shell .atlas-navigation a[aria-current="page"] {
+  color: var(--gold, #d9b76d);
+}
+.app-shell .atlas-navigation a[aria-current="page"] {
+  text-decoration-color: var(--gold, #d9b76d);
+}
+.app-shell .atlas-navigation a:focus-visible {
+  outline-color: var(--gold, #d9b76d);
+}
+/* Let the Planes' astral background show through, with its lavender accent. */
+body[data-atlas-view="planes"] .app-shell .atlas-navigation {
+  border-bottom-color: rgba(181, 190, 230, .22);
+}
+body[data-atlas-view="planes"] .app-shell .atlas-navigation a {
+  color: #c1cce7;
+}
+body[data-atlas-view="planes"] .app-shell .atlas-navigation a:hover,
+body[data-atlas-view="planes"] .app-shell .atlas-navigation a[aria-current="page"] {
+  color: #e2d3ff;
+  text-decoration-color: #bca5ff;
+}
+body[data-atlas-view="planes"] .app-shell .atlas-navigation a:focus-visible {
+  outline-color: #bca5ff;
+}
+@media (max-width: 560px) {
+  .app-shell .atlas-navigation { padding-inline: 16px; }
 }
