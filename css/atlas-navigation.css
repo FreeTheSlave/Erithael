@@ -1,0 +1,22 @@
+/* Common atlas navigation: same position, type and spacing on every page. */
+.atlas-navigation {
+  box-sizing: border-box; width: 100%; min-height: 50px;
+  display: flex; align-items: stretch; gap: clamp(16px, 2.2vw, 30px);
+  padding: 0 3.2vw; overflow-x: auto; scrollbar-width: thin;
+  background: #0b1123; border-bottom: 1px solid #38425a;
+  font-family: Inter, "Segoe UI", sans-serif; color: #9eabc8;
+}
+.atlas-navigation a {
+  box-sizing: border-box; position: relative; flex: 0 0 auto;
+  display: flex; align-items: center; padding: 0 2px;
+  border-bottom: 2px solid transparent; text-decoration: none;
+  color: #9eabc8; font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+}
+.atlas-navigation a:hover, .atlas-navigation a[aria-current="page"] {color: #d9b76d;}
+.atlas-navigation a[aria-current="page"] {border-bottom-color: #d9b76d;}
+.atlas-navigation a:focus-visible {outline: 2px solid #d9b76d; outline-offset: -3px;}
+@media (max-width: 560px) {
+  .atlas-navigation {padding: 0 16px; gap: 19px; min-height: 44px;}
+  .atlas-navigation a {font-size: 10px;}
+}

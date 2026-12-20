@@ -4,7 +4,7 @@
   const detail = document.getElementById("detailContent");
   const status = document.getElementById("statusText");
   const search = document.getElementById("searchInput");
-  const navButtons = [...document.querySelectorAll(".nav-link")];
+  const navButtons = [...document.querySelectorAll(".atlas-navigation [data-view]")];
   const mapSection = document.getElementById("mapSection");
   const mainLayout = document.getElementById("mainLayout");
   let currentView = "map";
@@ -14,7 +14,10 @@
   }[char]));
 
   function setActiveNav(view) {
-    navButtons.forEach(button => button.classList.toggle("active", button.dataset.view === view));
+    navButtons.forEach(link => {
+      if (link.dataset.view === view) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
   }
 
   function renderConstellation(c) {
@@ -68,6 +71,7 @@
 
   function showView(view) {
     currentView = view;
+    if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
     setActiveNav(view);
     const isMap = view === "map";
     mapSection.hidden = !isMap;
@@ -123,12 +127,16 @@
     status.textContent = "Search results";
   }
 
-  navButtons.forEach(button => button.addEventListener("click", () => {
+  navButtons.forEach(link => link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
     search.value = "";
-    showView(button.dataset.view);
+    const view = link.dataset.view;
+    if (location.hash !== "#" + view) location.hash = view;
+    else showView(view);
   }));
 
-  document.querySelectorAll("[data-view='map']:not(.nav-link)").forEach(button =>
+  document.querySelectorAll("[data-view='map']:not(.atlas-navigation a)").forEach(button =>
     button.addEventListener("click", event => {
       event.preventDefault();
       search.value = "";

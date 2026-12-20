@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The World of Erithael</title>
-  <link rel="stylesheet" href="css/world.css?v=terrain-review-20261220c">
+  <link rel="stylesheet" href="css/world.css?v=navigation-20261220">
   <style>
     /* Scoped overrides: match the approved red/blue boundary previews. */
     #politicalOverlays .boundary-halo {
@@ -21,8 +21,17 @@
 
 
   </style>
+  <link rel="stylesheet" href="css/atlas-navigation.css?v=navigation-20261220">
 </head>
 <body>
+  <nav class="atlas-navigation" aria-label="Atlas sections">
+    <a href="index.html" aria-current="page">The World</a>
+    <a href="lore.html#map">Star Map</a>
+    <a href="lore.html#planes">Planes</a>
+    <a href="lore.html#magic">Magic</a>
+    <a href="lore.html#gods">Deities</a>
+    <a href="lore.html#sites">Sites of Power</a>
+  </nav>
   <main class="world-page">
     <header class="page-heading">
       <div>
@@ -32,8 +41,6 @@
       </div>
       
     </header>
-    <nav aria-label="Atlas sections" style="display:flex;flex-wrap:wrap;gap:12px 24px;padding:14px 0;margin-bottom:18px;border-bottom:1px solid #aa9874"><a class="back-link" href="index.html" aria-current="page">The World</a><a class="back-link" href="lore.html#map">Star Map</a><a class="back-link" href="lore.html#planes">Planes</a><a class="back-link" href="lore.html#magic">Magic</a><a class="back-link" href="lore.html#gods">Deities</a><a class="back-link" href="lore.html#sites">Sites of Power</a></nav>
-
     <section class="map-layout" aria-label="Interactive world map">
       <div class="map-column">
         <div class="map-toolbar">
@@ -140,7 +147,7 @@
     </section>
     <footer class="page-footer">THE WORLD OF ERITHAEL <span>·</span> POLITICAL ATLAS</footer>
   </main>
-  <script src="js/world.js?v=terrain-review-20261220c"></script>
+  <script src="js/world.js?v=navigation-20261220"></script>
 </body>
 </html>
 
