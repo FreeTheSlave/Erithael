@@ -68,14 +68,14 @@ const territoryData = {
     "ruler": "Not yet established",
     "notes": "Public lore and governing body await confirmation."
   },
-  "free-city-southwest": {
-    "name": "Southwestern Free City",
-    "type": "Free City",
-    "status": "Boundary draft",
-    "description": "The independent settlement occupies the enclosed green valley between the surrounding mountain slopes. Official name awaiting confirmation.",
-    "capital": "The settlement itself",
+  "kingdom-culthyrus": {
+    "name": "Culthyrus Region",
+    "type": "Kingdom",
+    "status": "Independent",
+    "description": "An independent kingdom occupying the enclosed green valley of Aelorin Vale between the surrounding mountain slopes.",
+    "capital": "Culthyrus",
     "ruler": "Not yet established",
-    "notes": "Public lore and governing body await confirmation."
+    "notes": "Further public lore and governing details await confirmation."
   },
   "free-city-east": {
     "name": "Deephaven",
