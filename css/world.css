@@ -149,9 +149,10 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 42px); }
 .territory.kingdom[data-id="kingdom-west-central"] { fill: #bfc4cb; stroke: #777b80; fill-opacity: .35; }
 .territory.kingdom[data-id="kingdom-southeast"] { fill: #ffffff; stroke: #e4e4e4; fill-opacity: .32; }
 .territory.kingdom[data-id="kingdom-southwest"] { fill: #145c32; stroke: #0b3520; fill-opacity: .35; }
+.territory.kingdom[data-id="kingdom-culthyrus"] { fill: #6e713a; stroke: #454522; fill-opacity: .42; }
 .territory.free-city { fill: #383b40; stroke: #242424; fill-opacity: .38; }
 .territory.kingdom[data-id]:hover, .territory.kingdom[data-id].selected, .territory.free-city:hover, .territory.free-city.selected { fill-opacity: .55; }
-.key-swatch.kingdom { background: linear-gradient(90deg,#8545bd 0 20%,#e5a52d 20% 40%,#bfc4cb 40% 60%,#fff 60% 80%,#145c32 80%); }
+.key-swatch.kingdom { background: linear-gradient(90deg,#8545bd 0 16.67%,#e5a52d 16.67% 33.33%,#bfc4cb 33.33% 50%,#fff 50% 66.67%,#145c32 66.67% 83.33%,#6e713a 83.33%); }
 .key-swatch.free-city { background: #383b40; }
 
 /* Deephaven retains its own maritime color. */
