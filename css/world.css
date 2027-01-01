@@ -152,11 +152,11 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 42px); }
 .territory.kingdom[data-id="kingdom-culthyrus"] { fill: #6e713a; stroke: #454522; fill-opacity: .42; }
 .territory.free-city { fill: #383b40; stroke: #242424; fill-opacity: .38; }
 .territory.kingdom[data-id]:hover, .territory.kingdom[data-id].selected, .territory.free-city:hover, .territory.free-city.selected { fill-opacity: .55; }
-.key-swatch.kingdom { background: linear-gradient(90deg,#8545bd 0 16.67%,#e5a52d 16.67% 33.33%,#bfc4cb 33.33% 50%,#fff 50% 66.67%,#145c32 66.67% 83.33%,#6e713a 83.33%); }
+.key-swatch.kingdom { background: linear-gradient(90deg,#8545bd 0 14.29%,#e5a52d 14.29% 28.57%,#bfc4cb 28.57% 42.86%,#fff 42.86% 57.14%,#145c32 57.14% 71.43%,#6e713a 71.43% 85.71%,#74c9ad 85.71%); }
 .key-swatch.free-city { background: #383b40; }
 
 /* Deephaven retains its own maritime color. */
-.territory.free-city[data-id="free-city-east"] { fill: #74c9ad; stroke: #398b75; }
+.territory.kingdom[data-id="kingdom-deephaven"] { fill: #74c9ad; stroke: #398b75; fill-opacity: .38; }
 
 /* The geographical map is independent of the political and settlement layers. */
 .atlas-mode-bar {display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:7px 12px;background:#e2d6be;border:1px solid var(--line);border-bottom:0;}
