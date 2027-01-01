@@ -81,8 +81,11 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 42px); }
   position: absolute; left: 0; top: 0; width: 100%; height: 100%;
   transform-origin: 0 0;
 }
-.map-world svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.map-world svg { display: block; width: 100%; height: 100%; overflow: hidden; }
 .map-world svg image { image-rendering: auto; }
+/* Map artwork labels are vectors, so remain crisp as the SVG camera zooms. */
+.artwork-town-label { font-family: Georgia, "Times New Roman", serif; font-size: 8.5px; font-weight: 700; fill: #e6ddb5; stroke: #1a1710; stroke-width: 1.05px; stroke-linejoin: round; paint-order: stroke fill; }
+.artwork-river-label { font-family: Georgia, "Times New Roman", serif; font-size: 5.8px; font-weight: 700; fill: #1b190e; stroke: #e6ddb5; stroke-width: .6px; paint-order: stroke fill; stroke-linejoin: round; }
 .territory {
   stroke-width: 1.7; vector-effect: non-scaling-stroke; stroke-linejoin: miter; stroke-linecap: square;
   cursor: pointer; transition: opacity .25s ease, fill-opacity .2s ease, stroke-width .2s ease;

@@ -244,10 +244,36 @@ let startY = 0;
 let startOffsetX = 0;
 let startOffsetY = 0;
 
+// Camera coordinates are CSS pixels; artwork and every hit area use the same SVG units.
+const MAP_WIDTH = 938;
+const MAP_HEIGHT = 931;
+function mapFit() {
+  const w = mapWorld.clientWidth;
+  const h = mapWorld.clientHeight;
+  if (!w || !h) return null;
+  const unit = Math.min(w / MAP_WIDTH, h / MAP_HEIGHT);
+  return {w, h, unit, left: (w-MAP_WIDTH*unit)/2, top: (h-MAP_HEIGHT*unit)/2};
+}
+function centerMapPosition(place, nextScale = 2.5) {
+  const fit = mapFit();
+  if (!fit) return;
+  scale = nextScale;
+  offsetX = fit.w/2 - (fit.left + place.x*fit.unit)*scale;
+  offsetY = fit.h/2 - (fit.top + place.y*fit.unit)*scale;
+  renderTransform();
+}
 function renderTransform() {
   const tip = document.getElementById("geoTooltip");
   if (tip) tip.hidden = true;
-  mapWorld.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+  // Change the SVG camera itself instead of stretching a cached CSS-composited layer.
+  // This re-renders the source raster and vector paths at the actual current zoom.
+  const fit = mapFit();
+  if (fit) {
+    const u = fit.unit * scale;
+    const x = -(offsetX + fit.left * scale) / u;
+    const y = -(offsetY + fit.top * scale) / u;
+    svg.setAttribute("viewBox", `${x} ${y} ${fit.w/u} ${fit.h/u}`);
+  }
   const regional = scale >= 1.7;
   mapWorld.classList.toggle("regional", regional);
   zoomReadout.textContent = `${regional ? "Regional view" : "World view"} · ${Math.round(scale * 100)}%`;
@@ -406,10 +432,7 @@ settlements.forEach(name => {
   button.title = place ? "Locate on map" : "Settlement position not yet confirmed on the map";
   button.addEventListener("click", () => {
     if (place) {
-      scale = 2.5;
-      offsetX = viewport.clientWidth / 2 - place.x / 938 * mapWorld.offsetWidth * scale;
-      offsetY = viewport.clientHeight / 2 - place.y / 931 * mapWorld.offsetHeight * scale;
-      renderTransform();
+      centerMapPosition(place);
       detailContent.innerHTML = `<p class="panel-kicker">${place.type}</p>${settlementHeraldry(place)}<h2>${place.name}</h2><p>${settlementSummary(place)}</p>${settlementLore(place)}`;
       return;
     }
@@ -642,14 +665,7 @@ function showGeographyEntry(place) {
 }
 
 function centerGeography(place) {
-  const w=mapWorld.clientWidth, h=mapWorld.clientHeight;
-  const unit=Math.min(w/938,h/931);
-  const x=(w-938*unit)/2 + place.x*unit;
-  const y=(h-931*unit)/2 + place.y*unit;
-  scale=2.5;
-  offsetX=viewport.clientWidth/2-x*scale;
-  offsetY=viewport.clientHeight/2-y*scale;
-  renderTransform();
+  centerMapPosition(place);
 }
 
 function matchesGeography(place) {
@@ -767,3 +783,11 @@ document.getElementById("geographyFilter").addEventListener("change",event=>{cat
 document.getElementById("geographySearch").addEventListener("input",renderGeography);
 renderGeography();
 
+
+// Maintain map-to-screen alignment when the responsive map viewport changes size.
+if (typeof ResizeObserver !== "undefined") {
+  const mapResizeObserver = new ResizeObserver(() => renderTransform());
+  mapResizeObserver.observe(mapWorld);
+} else if (window.addEventListener) {
+  window.addEventListener("resize", renderTransform);
+}
